@@ -3,39 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Explore Masterland’s cities, production chains and mastery rewards.">
-<meta name="theme-color" content="#143d39">
-<title>World Atlas · Masterland</title>
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/navigation.css?v=illustrated">
+<meta name="description" content="Explore Masterland’s cities, production chains and mastery rewards on the interactive world map." data-content-tr="Masterland’in etkileşimli atlasında şehirleri, üretim zincirlerini ve ustalık ödüllerini keşfet." data-content-en="Explore Masterland’s cities, production chains and mastery rewards on the interactive world map.">
+<title data-tr="Dünya Atlası · Masterland" data-en="World Atlas · Masterland">World Atlas · Masterland</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png?v=castle-m">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=castle-m">
+<link rel="preload" href="/assets/fonts/ibm-plex-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-serif-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jim-nightshade-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jim-nightshade-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/illustrated.css?v=20261129-fonts">
+<link rel="stylesheet" href="/navigation.css?v=locale-urls">
 <link rel="stylesheet" href="/atlas/game-art.css?v=20261119-player">
-<link rel="stylesheet" href="/atlas/player.css?v=regional-detail">
+<link rel="stylesheet" href="/atlas/player.css?v=20261129-camera">
+<link rel="stylesheet" href="/download.css?v=20261129-ocean"><link rel="stylesheet" href="/castle.css?v=locale-urls">
+
+<link rel="canonical" href="https://masterland.app/atlas/">
+<meta name="theme-color" content="#081e42">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Masterland">
+<meta property="og:image" content="https://masterland.app/assets/icon.png">
+<meta name="twitter:card" content="summary">
+<script src="/locale-preference.js?v=1" defer></script>
+<meta property="og:url" content="https://masterland.app/atlas/">
+<meta property="og:title" content="World Atlas · Masterland">
+<meta property="og:description" content="Explore Masterland’s cities, production chains and mastery rewards on the interactive world map.">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" hreflang="en" href="https://masterland.app/atlas/">
+<link rel="alternate" hreflang="tr" href="https://masterland.app/tr/atlas/">
+<link rel="alternate" hreflang="x-default" href="https://masterland.app/atlas/">
 </head>
-<body class="atlas-site illustrated-site">
+<body class="atlas-site illustrated-site castle-site">
 <!-- site:header -->
 <header class="site-header">
 <div class="site-header-inner">
-<a class="site-brand" href="/"><img src="/assets/icon.png" width="33" height="33" alt="">Masterland</a>
-<nav class="site-nav" aria-label="Main navigation"><a href="/" data-tr="Ana sayfa" data-en="Home">Ana sayfa</a>
-<a href="/game/" data-tr="Oyun" data-en="Game">Oyun</a>
-<a href="/atlas/" aria-current="page" data-tr="Atlas" data-en="Atlas">Atlas</a>
-<a href="/support/" data-tr="Destek" data-en="Support">Destek</a>
-<a href="/privacy/" data-tr="Gizlilik" data-en="Privacy">Gizlilik</a></nav>
-<div class="site-languages" role="group" aria-label="Dil / Language">
-<button type="button" data-set-language="tr" lang="tr" aria-label="Türkçe">TR</button>
-<button type="button" data-set-language="en" lang="en" aria-label="English">EN</button>
+<a class="site-brand" href="/"><img src="/assets/icon.png?v=castle-m" width="33" height="33" alt="">Masterland</a>
+<nav class="site-nav" aria-label="Main navigation"><a href="/">Home</a>
+<a href="/game/">Game</a>
+<a href="/atlas/" aria-current="page">Atlas</a>
+<a href="/support/">Support</a>
+<a href="/privacy/">Privacy</a></nav>
+<div class="site-languages" role="group" aria-label="Language">
+<a href="/tr/atlas/" hreflang="tr" lang="tr" aria-label="Türkçe">TR</a>
+<a href="/atlas/" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a>
 </div>
 </div>
 </header>
 <!-- /site:header -->
 <main class="player-atlas">
  <section class="atlas-overview" aria-label="Masterland">
-  <div class="atlas-map" id="atlas-viewport">
+  <div class="atlas-map" id="atlas-viewport" tabindex="0" aria-label="Interactive map" data-label-tr="Etkileşimli harita" data-label-en="Interactive map">
    <div id="atlas-world">
-    <img src="/assets/game/atlas-illustrated.webp" srcset="/assets/game/atlas-illustrated.webp 1672w, /assets/game/atlas-illustrated-2x.webp 3344w" sizes="100vw" width="1672" height="941" alt="" fetchpriority="high" draggable="false">
+    <img src="/assets/game/atlas-ocean/overview.jpg" width="1536" height="1024" alt="" fetchpriority="high" draggable="false">
     <div id="atlas-detail-tiles" aria-hidden="true"></div>
-    <div id="map-pins" role="group" aria-label="City markers"></div>
+    <div id="map-pins" role="group" aria-label="City markers" data-label-tr="Şehir işaretleri" data-label-en="City markers"></div>
    </div>
   </div>
   <div class="atlas-map-heading">
@@ -50,16 +70,21 @@
   <div class="atlas-zoom">
    <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
    <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+   <output id="zoom-level">100%</output>
    <button type="button" id="zoom-reset" data-tr="Haritayı göster" data-en="Show map">Show map</button>
+   <button type="button" id="atlas-expand" aria-pressed="false">Full screen</button>
+  </div>
+  <div class="atlas-compass" aria-hidden="true">
+   <span data-tr="K" data-en="N">N</span><span>↑</span><span data-tr="G" data-en="S">S</span>
   </div>
   <p id="map-notice" role="status" hidden></p>
   <aside class="atlas-selection" id="atlas-selection"></aside>
  </section>
  <section id="city-detail" aria-labelledby="city-heading"></section>
 </main>
-<script src="/language.js?v=20261119"></script>
-<script src="/atlas/catalog.js?v=illustrated"></script>
+
+<script src="/atlas/catalog.js?v=20261129-ocean"></script>
 <script src="/atlas/game-art.js?v=20261119-player"></script>
-<script src="/atlas/player.js?v=regional-detail"></script>
+<script src="/atlas/player.js?v=locale-urls"></script>
 </body>
 </html>

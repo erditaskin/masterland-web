@@ -2,6 +2,7 @@
 from html import escape
 from pathlib import Path
 import argparse
+import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1] / "public"
@@ -13,37 +14,118 @@ ROUTES = [
     ("/privacy/", "Gizlilik", "Privacy"),
 ]
 FOOTER_ROUTES = [*ROUTES, ("/delete-account/", "Hesap silme", "Delete account")]
+ORIGIN = "https://masterland.app"
+PUBLIC_ROUTES = {href for href, _, _ in FOOTER_ROUTES}
 
 
-def links(routes, current):
+def localized(route, lang):
+    return f"/tr{route}" if lang == "tr" else route
+
+
+def links(routes, current, lang):
     result = []
     for href, tr, en in routes:
         active = ' aria-current="page"' if href == current else ""
-        result.append(f'<a href="{href}"{active} data-tr="{escape(tr)}" data-en="{escape(en)}">{escape(tr)}</a>')
+        label = tr if lang == "tr" else en
+        result.append(f'<a href="{localized(href, lang)}"{active}>{escape(label)}</a>')
     return "\n".join(result)
 
 
-def header(current):
+def header(current, lang):
+    languages = []
+    for code, label in (("tr", "Türkçe"), ("en", "English")):
+        active = ' aria-current="page"' if code == lang else ""
+        languages.append(
+            f'<a href="{localized(current, code)}" hreflang="{code}" lang="{code}"'
+            f' aria-label="{label}"{active}>{code.upper()}</a>'
+        )
+    switcher = "\n".join(languages)
+    nav_label = "Ana menü" if lang == "tr" else "Main navigation"
+    language_label = "Dil" if lang == "tr" else "Language"
     return f"""<header class="site-header">
 <div class="site-header-inner">
-<a class="site-brand" href="/"><img src="/assets/icon.png" width="33" height="33" alt="">Masterland</a>
-<nav class="site-nav" aria-label="Main navigation">{links(ROUTES, current)}</nav>
-<div class="site-languages" role="group" aria-label="Dil / Language">
-<button type="button" data-set-language="tr" lang="tr" aria-label="Türkçe">TR</button>
-<button type="button" data-set-language="en" lang="en" aria-label="English">EN</button>
+<a class="site-brand" href="{localized("/", lang)}"><img src="/assets/icon.png?v=castle-m" width="33" height="33" alt="">Masterland</a>
+<nav class="site-nav" aria-label="{nav_label}">{links(ROUTES, current, lang)}</nav>
+<div class="site-languages" role="group" aria-label="{language_label}">
+{switcher}
 </div>
 </div>
 </header>"""
 
 
-def footer(current):
+def footer(current, lang):
+    nav_label = "Alt menü" if lang == "tr" else "Footer navigation"
     return f"""<footer class="site-footer">
 <div class="site-footer-inner">
-<a class="site-brand" href="/"><img src="/assets/icon.png" width="33" height="33" alt="">Masterland</a>
-<nav class="site-footer-nav" aria-label="Footer navigation">{links(FOOTER_ROUTES, current)}</nav>
+<a class="site-brand" href="{localized("/", lang)}"><img src="/assets/icon.png?v=castle-m" width="33" height="33" alt="">Masterland</a>
+<nav class="site-footer-nav" aria-label="{nav_label}">{links(FOOTER_ROUTES, current, lang)}</nav>
 <small>© 2026 Masterland</small>
 </div>
 </footer>"""
+
+
+def render(source, route, lang):
+    if lang == "tr":
+        def local_link(match):
+            href = match[1]
+            return f'href="{localized(href, lang)}{match[2] or ""}"' if href in PUBLIC_ROUTES else match[0]
+
+        source = re.sub(r'href="(/[^"#]*)(#[^"]*)?"', local_link, source)
+    source = re.sub(r'<html lang="(?:tr|en)">', f'<html lang="{lang}">', source)
+    source = re.sub(
+        r'<div data-language="(tr|en)"(?: hidden)?>',
+        lambda match: f'<div data-language="{match[1]}"' + ("" if match[1] == lang else " hidden") + ">",
+        source,
+    )
+    source = re.sub(
+        r'(<[\w-]+[^<>]* data-tr="([^"]*)" data-en="([^"]*)"[^<>]*>)[^<]*',
+        lambda match: match[1] + match[2 if lang == "tr" else 3], source,
+    )
+    source = re.sub(
+        r'aria-label="[^"]*" data-label-tr="([^"]*)" data-label-en="([^"]*)"',
+        lambda match: f'aria-label="{match[1 if lang == "tr" else 2]}" data-label-tr="{match[1]}" data-label-en="{match[2]}"',
+        source,
+    )
+    description = re.search(r'(<meta name="description" content=")[^"]*" data-content-tr="([^"]*)" data-content-en="([^"]*)">', source)
+    title = re.search(r'<title[^>]*>([^<]*)</title>', source)[1]
+    summary = description[2 if lang == "tr" else 3]
+    source = source.replace(description[0], f'{description[1]}{summary}" data-content-tr="{description[2]}" data-content-en="{description[3]}">')
+    url = ORIGIN + localized(route, lang)
+    source = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda match: match[1] + url, source)
+    for property_name, value in {"url": url, "title": title, "description": summary, "locale": "tr_TR" if lang == "tr" else "en_US"}.items():
+        source = re.sub(rf'<meta property="og:{property_name}"[^>]*>\n?', "", source)
+        source = source.replace("</head>", f'<meta property="og:{property_name}" content="{value}">\n</head>')
+    source = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", source)
+    for code in ("en", "tr", "x-default"):
+        source = source.replace("</head>", f'<link rel="alternate" hreflang="{code}" href="{ORIGIN}{localized(route, code)}">\n</head>')
+
+    if route == "/":
+        source = re.sub(r'<script type="application/ld\+json" id="game-schema">.*?</script>\n?', "", source, flags=re.S)
+        game = {
+            "@context": "https://schema.org",
+            "@type": "VideoGame",
+            "@id": f"{ORIGIN}/#game",
+            "name": "Masterland",
+            "url": url,
+            "description": summary,
+            "image": f"{ORIGIN}/assets/game/castle-splash.jpg",
+            "genre": ["Birleştirme", "Bulmaca"] if lang == "tr" else ["Merge", "Puzzle"],
+            "gamePlatform": "iOS",
+            "inLanguage": ["tr", "en"],
+            "sameAs": "https://apps.apple.com/app/id6835346739",
+        }
+        schema = json.dumps(game, ensure_ascii=False).replace("<", r"\u003c")
+        source = source.replace("</head>", f'<script type="application/ld+json" id="game-schema">{schema}</script>\n</head>')
+
+    regions = [("header", header(route, lang))]
+    if route != "/atlas/":
+        regions.append(("footer", footer(route, lang)))
+    for region, block in regions:
+        start, end = f"<!-- site:{region} -->", f"<!-- /site:{region} -->"
+        source, count = re.subn(f"{start}.*?{end}", lambda _: f"{start}\n{block}\n{end}", source, flags=re.S)
+        if count != 1:
+            raise ValueError(f"{route} needs one pair of {region} markers")
+    return source
 
 
 def main():
@@ -51,26 +133,28 @@ def main():
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     stale = []
-    for page in sorted(ROOT.rglob("index.html")):
-        relative = page.parent.relative_to(ROOT)
-        route = "/" if relative == Path(".") else f"/{relative.as_posix()}/"
-        old = page.read_text()
-        new = old
-        regions = [("header", header(route))]
-        if not route.startswith("/atlas/"):
-            regions.append(("footer", footer(route)))
-        for region, block in regions:
-            start, end = f"<!-- site:{region} -->", f"<!-- /site:{region} -->"
-            new, count = re.subn(f"{start}.*?{end}", lambda _: f"{start}\n{block}\n{end}", new, flags=re.S)
-            if count != 1:
-                raise ValueError(f"{page} needs one pair of {region} markers")
-        if old != new:
-            if args.check:
-                stale.append(route)
-            else:
-                page.write_text(new)
+
+    def update(path, content):
+        if path.exists() and path.read_text() == content:
+            return
+        if args.check:
+            stale.append(str(path.relative_to(ROOT)))
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content)
+
+    urls = []
+    for route, _, _ in FOOTER_ROUTES:
+        source = (ROOT / route.lstrip("/") / "index.html").read_text()
+        for lang in ("en", "tr"):
+            path = localized(route, lang)
+            update(ROOT / path.lstrip("/") / "index.html", render(source, route, lang))
+            urls.append(f"  <url><loc>{ORIGIN}{path}</loc></url>")
+    update(ROOT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+           + "\n".join(urls) + "\n</urlset>\n")
     if stale:
-        raise SystemExit("Outdated navigation: " + ", ".join(stale))
+        raise SystemExit("Outdated generated files: " + ", ".join(stale))
 
 
 if __name__ == "__main__":
