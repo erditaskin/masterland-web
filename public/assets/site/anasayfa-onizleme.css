@@ -1,0 +1,175 @@
+:root { --home-scene-seam: #101925; color: #112b51; background: #f7efde; font: 16px/1.5 system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.home-header { justify-content: flex-start; gap: clamp(8px, 1.7vw, 20px); }
+.home-header .atlas-brand { margin-inline-end: auto; }
+.home-header .brand-wordmark { font-size: clamp(21px, 2.2vw, 28px); }
+.home-hero { position: relative; isolation: isolate; color: #fff4db; background: var(--home-scene-seam); }
+.hero-art { display: block; width: 100%; height: auto; }
+.home-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--home-scene-seam), transparent clamp(32px, 4vw, 72px)), linear-gradient(90deg, #0a101be8 0%, #0a101bbd 26%, #0a101b42 57%, transparent 78%); pointer-events: none; }
+.home-hero-copy { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; width: min(100%, 1560px); margin-inline: auto; padding-inline: clamp(24px, 6vw, 96px); }
+.home-hero h1 { margin: 0; font: 700 clamp(30px, 5.3vw, 86px)/.99 Georgia, serif; letter-spacing: -.043em; text-shadow: 0 3px 18px #080e18a8; }
+.home-hero h1 span { display: block; }
+.home-hero h1 span:last-child { color: #ffcc72; }
+.home-hero p { max-width: 34ch; margin: 22px 0 25px; color: #fff5e0; font-size: clamp(16px, 1.5vw, 21px); }
+.home-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.home-actions .wood-button { min-height: 46px; padding-inline: 21px; font-size: 16px; }
+.home-trades { max-width: 1320px; margin-inline: auto; padding: clamp(35px, 6vw, 80px) clamp(18px, 4vw, 56px); }
+.trades-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 20px; }
+.trades-heading h2 { margin: 0; font: 700 clamp(32px, 4.5vw, 56px)/1.05 Georgia, serif; letter-spacing: -.025em; }
+.trade-cities { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; }
+.trade-cities a { display: grid; align-items: end; min-height: 230px; overflow: hidden; isolation: isolate; position: relative; border: 1px solid #b48c51; border-radius: 11px; background: #112b51; color: #fff4dc; text-decoration: none; }
+.trade-cities img, .trade-cities a::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.trade-cities img { z-index: -2; object-fit: cover; object-position: center 43%; }
+.trade-cities a::after { content: ""; z-index: -1; background: linear-gradient(0deg, #08172a 0%, #08172ab5 31%, transparent 74%); }
+.trade-cities a:hover img, .trade-cities a:focus-visible img { filter: brightness(1.12); }
+.trade-cities div { padding: 14px 16px; }
+.trade-cities h3 { margin: 0; font: 700 25px/1.1 Georgia, serif; }
+.trade-cities p { margin: 3px 0 0; color: #ffdda0; font-size: 14px; }
+.home-footer { display: flex; gap: 16px; flex-wrap: wrap; padding: 16px clamp(18px, 4vw, 56px); border-top: 1px solid #bd904e; color: #fff1ce; background: #081e42; font-size: 14px; }
+.home-footer a { color: inherit; }
+@media (max-width: 700px) {
+  .home-hero::after { content: none; }
+  .home-hero-copy { position: static; padding-block: 24px 30px; }
+  .home-hero h1 { font-size: clamp(34px, 8vw, 57px); }
+  .home-hero p { margin-block: 15px 19px; }
+}
+@media (max-width: 360px) { .home-header { gap: 5px; } }
+
+@media (max-width: 480px) { .home-header .site-links { order: 1; width: 100%; } }
+
+.home-section-inner, .home-footer-inner { width: min(100%, 1320px); margin-inline: auto; padding-inline: clamp(18px, 4vw, 56px); }
+.home-section-inner h2 { margin: 0; font: 700 clamp(32px, 4.5vw, 56px)/1.05 Georgia, serif; letter-spacing: -.025em; }
+.home-season { color: #112b51; background: #f6f4ed; }
+.season-heading {
+  position: relative;
+  isolation: isolate;
+  color: #fff4dc;
+  padding-block: clamp(26px, 4vw, 54px);
+  background: #17283a url("ana-sayfa-medya/panayir-sahne.jpg") center 46% / cover no-repeat;
+}
+.season-heading::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, var(--home-scene-seam), transparent clamp(32px, 4vw, 72px)),
+              linear-gradient(90deg, #0a1723ed, #0a17239e 31%, transparent 61%, #14192ba6),
+              linear-gradient(0deg, #1018245e, transparent 46%);
+}
+.season-banner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(175px, 238px); align-items: center; gap: 26px; }
+.season-intro { max-width: 500px; }
+.season-heading p, .home-ranking p { max-width: 49ch; font-size: clamp(16px, 2vw, 20px); margin: 14px 0 0; }
+.season-intro p { max-width: 35ch; color: #fff3df; }
+.season-feature {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  text-align: center;
+  position: relative;
+  isolation: isolate;
+  text-shadow: 0 2px 4px #101320;
+}
+.season-feature::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -24px -18px;
+  background: radial-gradient(ellipse, #18172be6 18%, #19192ac7 45%, transparent 76%);
+  pointer-events: none;
+}
+.season-feature img { width: min(100%, 210px); height: 130px; object-fit: contain; filter: drop-shadow(0 5px 8px #0c0b19); }
+.season-feature h3 { margin: 0; color: #ffe1a3; font: 700 25px/1.05 Georgia, serif; }
+.season-feature p { font-size: 14px; line-height: 1.4; margin: 6px 0 10px; }
+.season-feature button { font-size: 14px; }
+.season-collection { padding-block: clamp(20px, 3vw, 38px); }
+.season-stall { position: relative; padding-bottom: 15px; }
+.season-stall::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 10px;
+  border: 0 solid transparent;
+  border-image: url("dugme-ahsap-oyma.png") 36 120 39 120 fill / 3px 12px stretch;
+  pointer-events: none;
+}
+.season-stall-title { margin: 0 0 12px; font: 700 clamp(23px, 3vw, 31px) Georgia, serif; }
+.season-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); align-items: start; gap: 10px; }
+.season-boxes details { overflow: hidden; border: 1px solid #d7cbbb; border-radius: 9px; background: #fffaf1; }
+.season-boxes details[open], .season-boxes details:hover { border-color: #be945a; }
+.season-boxes summary { display: grid; justify-items: center; gap: 5px; list-style: none; padding: 9px 8px; cursor: pointer; text-align: center; }
+.season-boxes summary::-webkit-details-marker { display: none; }
+.season-boxes summary:focus-visible { outline: 2px solid #926034; outline-offset: -3px; }
+.season-box-art { display: grid; place-items: center; width: 100%; height: clamp(84px, 8vw, 116px); background: radial-gradient(ellipse, #e9d19b63, transparent 67%); }
+.season-box-art img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.season-boxes strong { font: 700 18px/1.15 Georgia, serif; }
+.season-cost { display: inline-flex; gap: 5px; align-items: center; color: #705020; font-size: 14px; }
+.season-cost img { width: 21px; height: 17px; object-fit: contain; }
+.season-action { min-height: 34px; margin-block: 3px; }
+.season-boxes dl { margin: 0 10px 9px; border-top: 1px solid #bd904e70; padding-top: 6px; }
+.season-boxes dl div { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; padding: 3px; font-size: 13px; }
+.season-boxes dd { margin: 0; color: #62451e; white-space: nowrap; font-weight: 700; }
+.home-ranking { color: #fff1d2; background: radial-gradient(ellipse at 82% 48%, #2b4462, #081e42 70%); border-block: 1px solid #b98a4e; }
+.ranking-inner { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: clamp(20px, 5vw, 72px); padding-block: clamp(28px, 5vw, 68px); }
+.ranking-preview { width: min(100%, 300px); margin: 0 auto; text-align: center; }
+.ranking-device { container-type: inline-size; position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 24px #050c18a0; }
+.ranking-device img { display: block; width: 100%; height: auto; }
+.ranking-demo-names { position: absolute; top: 30.78%; left: 26.35%; width: 31.4%; height: 41.5%; display: grid; grid-template-rows: repeat(10, 1fr); margin: 0; padding: 0; text-align: left; list-style: none; }
+.ranking-demo-names li { display: flex; align-items: center; align-self: start; height: 55%; padding-inline: 1px; color: #503019; background: #ffeec6; font: 700 3.42cqw/1 Georgia, serif; white-space: nowrap; }
+.ranking-preview figcaption { margin-top: 9px; color: #e9d4ad; font-size: 13px; }
+.home-roadmap { padding-block: clamp(35px, 6vw, 76px) 0; }
+.roadmap-cities { display: grid; list-style: none; padding: 0; margin-bottom: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 13px; margin-top: 22px; }
+.roadmap-cities article { height: 100%; overflow: hidden; background: #fff9ec; border: 1px solid #d7b97d; border-radius: 11px; }
+.roadmap-cities img { display: block; width: 100%; aspect-ratio: 2; object-fit: cover; }
+.roadmap-cities h3 { margin: 15px 14px 4px; font: 700 23px Georgia, serif; }
+.roadmap-cities p { margin: 0 14px 16px; }
+.home-faq { font-family: var(--masterland-display); padding-block: clamp(30px, 5vw, 64px); }
+.home-faq h2 { font-family: var(--masterland-display); margin-bottom: 18px; }
+.home-faq details { margin-bottom: 8px; padding: 0 14px; border: 1px solid #d7b97d; border-radius: 8px; background: #fff9ec; }
+.home-faq summary { padding-block: 11px; cursor: pointer; font-weight: 700; }
+.home-faq p { max-width: 72ch; margin: 0 0 12px; line-height: 1.65; }
+.home-footer { display: block; padding: 0; }
+.home-footer-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding-block: 18px; }
+.home-footer-inner nav { display: flex; flex-wrap: wrap; gap: 7px; }
+.home-footer-inner small { color: #dacaa9; }
+@media (max-width: 640px) {
+  .ranking-inner { grid-template-columns: 1fr; align-items: start; }
+}
+
+@media (max-width: 680px) {
+  .season-banner { grid-template-columns: 1fr; gap: 12px; }
+  .season-heading::before { background: linear-gradient(180deg, var(--home-scene-seam), transparent 34px), linear-gradient(180deg, #0c1924bb, #0c1826b8 48%, #14192bda); }
+  .season-intro { padding-block: 0 10px; }
+  .season-feature { grid-template-columns: minmax(80px, 120px) minmax(0, 1fr); align-items: center; text-align: left; justify-self: stretch; padding-inline: 10px; }
+  .season-feature::before { inset: 0; }
+  .season-feature img { height: 100px; }
+}
+
+.ranking-rules { max-width: 51ch; margin-top: 22px; }
+.ranking-rules h3 { margin: 18px 0 7px; color: #ffe0a0; font: 700 clamp(20px, 2.5vw, 26px) Georgia, serif; }
+.home-ranking .ranking-rules p { margin-top: 0; font-size: 16px; }
+.ranking-rules ul { margin: 0; padding-inline-start: 20px; }
+.ranking-rules li + li { margin-top: 4px; }
+
+@media (min-width: 701px) and (max-width: 960px) {
+  .home-hero-copy { padding-inline: 5vw; }
+  .home-hero p { margin-block: 14px 16px; }
+  .home-actions .wood-button { min-height: 42px; padding-inline: 15px; }
+  .ranking-inner { gap: 26px; }
+}
+
+@media (max-width: 600px) {
+  .home-section-inner, .home-footer-inner, .home-trades { padding-inline: clamp(14px, 4vw, 22px); }
+  .season-boxes, .trade-cities { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .season-boxes summary { min-height: 44px; }
+  .season-boxes strong, .trade-cities h3 { overflow-wrap: anywhere; }
+  .season-action { white-space: normal; min-height: 38px; padding-inline: 9px; }
+  .trade-cities a { min-height: clamp(144px, 40vw, 205px); }
+  .trade-cities div { padding: 10px; }
+  .trade-cities h3 { font-size: clamp(17px, 4.9vw, 23px); }
+  .trade-cities p { font-size: 13px; line-height: 1.25; }
+  .roadmap-cities { grid-template-columns: minmax(0, 1fr); }
+  .roadmap-cities img { aspect-ratio: 2.2; }
+  .home-faq summary { min-height: 44px; }
+  .home-footer-inner { padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+}

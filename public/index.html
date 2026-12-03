@@ -1,18 +1,22 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title data-tr="Masterland · Birleştirme Oyunu" data-en="Masterland · Merge Game">Masterland · Merge Game</title><meta name="description" content="Merge items, fill orders and discover new cities in Masterland, a merge game for iPhone." data-content-tr="Ürünleri birleştir, siparişleri tamamla ve iPhone’da Masterland şehirlerini keşfet." data-content-en="Merge items, fill orders and discover new cities in Masterland, a merge game for iPhone."><link rel="preload" href="/assets/fonts/ibm-plex-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/ibm-plex-serif-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/jim-nightshade-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/jim-nightshade-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/illustrated.css?v=20261129-fonts">
-<link rel="stylesheet" href="/style.css?v=20261119-player"><link rel="stylesheet" href="/home.css?v=illustrated-hd"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png?v=castle-m"><link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=castle-m">
-<link rel="stylesheet" href="/navigation.css?v=locale-urls"><link rel="stylesheet" href="/download.css?v=20261129-winter"><link rel="stylesheet" href="/castle.css?v=locale-urls">
-
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-tr="Masterland · Birleştirme Oyunu" data-en="Masterland · Merge Game">Masterland · Merge Game</title>
+<link rel="stylesheet" href="/assets/site/atlas-baslik.css">
+<link rel="stylesheet" href="/assets/site/anasayfa-onizleme.css">
+<script src="/assets/site/anasayfa-onizleme.js" defer></script>
+<meta name="description" content="Merge items, fill orders and discover new cities in Masterland, a merge game for iPhone." data-content-tr="Ürünleri birleştir, siparişleri tamamla ve iPhone’da Masterland şehirlerini keşfet." data-content-en="Merge items, fill orders and discover new cities in Masterland, a merge game for iPhone.">
 <link rel="canonical" href="https://masterland.app/">
+<link rel="icon" href="/assets/favicon.png?v=castle-m">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=castle-m">
 <meta name="theme-color" content="#081e42">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Masterland">
-<meta property="og:image" content="https://masterland.app/assets/game/castle-splash.jpg">
-<meta name="twitter:card" content="summary">
-<script src="/locale-preference.js?v=1" defer></script>
+<meta property="og:image" content="https://masterland.app/assets/site/ana-sayfa-kapak.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/locale-preference.js?v=2" defer></script>
 <meta property="og:url" content="https://masterland.app/">
 <meta property="og:title" content="Masterland · Merge Game">
 <meta property="og:description" content="Merge items, fill orders and discover new cities in Masterland, a merge game for iPhone.">
@@ -20,93 +24,125 @@
 <link rel="alternate" hreflang="en" href="https://masterland.app/">
 <link rel="alternate" hreflang="tr" href="https://masterland.app/tr/">
 <link rel="alternate" hreflang="x-default" href="https://masterland.app/">
-<script type="application/ld+json" id="game-schema">{"@context": "https://schema.org", "@type": "VideoGame", "@id": "https://masterland.app/#game", "name": "Masterland", "url": "https://masterland.app/", "description": "Merge items, fill orders and discover new cities in Masterland, a merge game for iPhone.", "image": "https://masterland.app/assets/game/castle-splash.jpg", "genre": ["Merge", "Puzzle"], "gamePlatform": "iOS", "inLanguage": ["tr", "en"], "sameAs": "https://apps.apple.com/app/id6835346739"}</script>
-</head><body class="game-page illustrated-site castle-site"><!-- site:header -->
-<header class="site-header">
-<div class="site-header-inner">
-<a class="site-brand" href="/"><img src="/assets/icon.png?v=castle-m" width="33" height="33" alt="">Masterland</a>
-<nav class="site-nav" aria-label="Main navigation"><a href="/" aria-current="page">Home</a>
-<a href="/game/">Game</a>
-<a href="/atlas/">Atlas</a>
-<a href="/support/">Support</a>
-<a href="/privacy/">Privacy</a></nav>
-<div class="site-languages" role="group" aria-label="Language">
-<a href="/tr/" hreflang="tr" lang="tr" aria-label="Türkçe">TR</a>
-<a href="/" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a>
-</div>
-</div>
+<script type="application/ld+json" id="game-schema">{"@context": "https://schema.org", "@type": "VideoGame", "@id": "https://masterland.app/#game", "name": "Masterland", "url": "https://masterland.app/", "description": "Merge items, fill orders and discover new cities in Masterland, a merge game for iPhone.", "image": "https://masterland.app/assets/site/ana-sayfa-kapak.jpg", "genre": ["Merge", "Puzzle"], "gamePlatform": "iOS", "inLanguage": ["tr", "en"], "sameAs": "https://apps.apple.com/app/id6835346739"}</script>
+</head>
+<body data-site-design="masterland">
+<header class="atlas-header home-header">
+  <a class="atlas-brand" href="/" aria-current="page">
+    <img src="/assets/icon.png" width="40" height="40" alt="">
+    <span class="brand-wordmark">Masterland</span>
+  </a>
+  <nav class="site-links" aria-label="Main navigation" data-label-tr="Ana menü" data-label-en="Main navigation">
+    <a class="wood-button" href="/atlas/">Atlas</a>
+    <a class="wood-button" href="/support/" data-tr="Destek" data-en="Support">Support</a>
+    <a class="wood-button" href="/privacy/" data-tr="Gizlilik" data-en="Privacy">Privacy</a>
+  </nav>
+  <nav class="atlas-language" aria-label="Language" data-label-tr="Dil" data-label-en="Language">
+    <a class="wood-button" href="/tr/" lang="tr" hreflang="tr" aria-label="Türkçe" data-site-language="tr">TR</a>
+    <a class="wood-button" href="/" lang="en" hreflang="en" aria-label="English" data-site-language="en" aria-current="page">EN</a>
+  </nav>
 </header>
-<!-- /site:header -->
-<aside class="store-banner" aria-label="Masterland for iPhone">
-  <p data-tr="Masterland iPhone’da" data-en="Masterland on iPhone">Masterland on iPhone</p>
-  <div class="store-banner-platforms">
-    <a href="https://apps.apple.com/app/id6835346739" data-tr="App Store’dan indir" data-en="Download on the App Store">Download on the App Store</a>
-    <span class="store-banner-android" data-tr="Android yakında" data-en="Android coming soon">Android coming soon</span>
+<main>
+  <section class="home-hero">
+    <img class="hero-art" src="/assets/site/ana-sayfa-kapak.jpg" width="1672" height="942" alt="" fetchpriority="high" decoding="async">
+    <div class="home-hero-copy">
+      <h1><span data-tr="Birleştir." data-en="Merge.">Merge.</span><span data-tr="Şehirleri keşfet." data-en="Explore cities.">Explore cities.</span><span data-tr="Yolunu çiz." data-en="Chart your course.">Chart your course.</span></h1>
+      <p data-tr="Fırıncının tezgâhından zırh ustasının ocağına, her şehirde yeni bir zanaat seni bekliyor." data-en="From a baker’s oven to an armorer’s forge, every city opens up a new trade to master.">From a baker’s oven to an armorer’s forge, every city opens up a new trade to master.</p>
+      <div class="home-actions">
+        <a class="wood-button wood-primary" href="/atlas/" data-tr="Atlası keşfet" data-en="Explore the atlas">Explore the atlas</a>
+        <a class="wood-button" href="https://apps.apple.com/app/id6835346739">App Store</a>
+      </div>
+    </div>
+  </section>
+  <section class="home-season" aria-labelledby="season-heading">
+    <div class="season-heading">
+      <div class="home-section-inner season-banner">
+        <div class="season-intro">
+          <h2 id="season-heading" data-tr="Yılbaşı Panayırı" data-en="Christmas Market">Christmas Market</h2>
+          <p data-tr="Siparişlerden ve başarılardan bilet kazan, panayırda enerji ve elmas dolu kutuları aç." data-en="Earn tickets from orders and achievements, then trade them for boxes filled with energy and gems.">Earn tickets from orders and achievements, then trade them for boxes filled with energy and gems.</p>
+        </div>
+        <aside class="season-feature" aria-labelledby="surprise-heading">
+          <img src="/assets/site/ana-sayfa-medya/surpriz-kutu.png" width="480" height="480" alt="" loading="lazy" decoding="async">
+          <div>
+            <h3 id="surprise-heading" data-tr="Sürpriz kutu" data-en="Surprise box">Surprise box</h3>
+            <p data-tr="Yıldız Sandığı’nda %32 ekstra ödül şansı var." data-en="The Starlight Chest has a 32% chance of an extra reward.">The Starlight Chest has a 32% chance of an extra reward.</p>
+            <button id="feature-chest" class="wood-button wood-primary" aria-controls="season-star" type="button" disabled data-tr="Sandığı keşfet" data-en="Explore the chest">Explore the chest</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <div class="home-section-inner season-collection">
+      <div class="season-stall">
+        <h3 class="season-stall-title" data-tr="Kutunu seç, içine göz at" data-en="Choose a box and peek inside">Choose a box and peek inside</h3>
+        <div id="season-boxes" class="season-boxes"></div>
+      </div>
+    </div>
+  </section>
+  <section class="home-trades" aria-labelledby="trades-heading">
+    <div class="trades-heading">
+      <h2 id="trades-heading" data-tr="Her şehrin bir ustalığı var" data-en="Every city has its own craft">Every city has its own craft</h2>
+      <a class="wood-button" href="/atlas/" data-tr="Tüm şehirler →" data-en="All cities →">All cities →</a>
+    </div>
+    <ul id="trade-cities" class="trade-cities"></ul>
+  </section>
+  <section class="home-ranking" aria-labelledby="ranking-heading">
+    <div class="home-section-inner ranking-inner">
+      <div>
+        <h2 id="ranking-heading" data-tr="Sıralamada yerini al" data-en="Take your place on the leaderboard">Take your place on the leaderboard</h2>
+        <p data-tr="Siparişleri tamamla, puan topla ve sıralamadaki ilerleyişini takip et. “Sırama git” ile listede kendi yerini bul." data-en="Fill orders, earn points and follow your progress on the leaderboard. Use “Go to my rank” to jump straight to your own place.">Fill orders, earn points and follow your progress on the leaderboard. Use “Go to my rank” to jump straight to your own place.</p>
+        <div class="ranking-rules">
+          <h3 data-tr="Misafirken de kullanıcı adını seç" data-en="Choose a username as a guest">Choose a username as a guest</h3>
+          <p data-tr="Üye olmadan da sıralamadaki kullanıcı adını düzenleyebilirsin. Alınmamış bir ad seç. 3–20 harf, rakam, tire veya alt çizgi kullanabilirsin." data-en="You can edit your leaderboard name without signing up, as long as the name is available. Use 3–20 letters, numbers, hyphens or underscores.">You can edit your leaderboard name without signing up, as long as the name is available. Use 3–20 letters, numbers, hyphens or underscores.</p>
+          <h3 data-tr="Puanın nasıl hesaplanır?" data-en="How is your score calculated?">How is your score calculated?</h3>
+          <ul>
+            <li data-tr="Normal siparişlerde ödüldeki her 1 altın, 1 puan getirir." data-en="Normal orders give 1 point per gold in the order reward.">Normal orders give 1 point per gold in the order reward.</li>
+            <li data-tr="Destek ve ısınma siparişlerinde her 1 altın, çeyrek puan getirir." data-en="Support and warm-up orders give one quarter of a point per gold.">Support and warm-up orders give one quarter of a point per gold.</li>
+            <li data-tr="Başlangıçtan sonra çıktığın her genel seviye 100 puan ekler." data-en="Each general level after the first adds 100 points.">Each general level after the first adds 100 points.</li>
+            <li data-tr="Açtığın her ek şehir 320 puan ekler." data-en="Each additional city you unlock adds 320 points.">Each additional city you unlock adds 320 points.</li>
+          </ul>
+        </div>
+      </div>
+      <figure class="ranking-preview">
+        <div class="ranking-device">
+          <img src="/assets/site/ana-sayfa-medya/siralama.jpg" width="760" height="1652" alt="The Masterland in-game leaderboard" data-alt-tr="Masterland oyun içi sıralama ekranı" data-alt-en="The Masterland in-game leaderboard" loading="lazy" decoding="async">
+          <ol class="ranking-demo-names" aria-hidden="true">
+            <li>KuzeyUstası</li><li>GümüşÇekiç</li><li>ÇamFırını</li><li>AtlasGezgini</li><li>KızılYelken</li>
+            <li>KışÇırağı</li><li>İpekDokur</li><li>KristalUsta</li><li>AyFeneri</li><li>YıldızOcak</li>
+          </ol>
+        </div>
+        <figcaption data-tr="Örnek oyuncu adlarıyla oyun içi ekran görüntüsü." data-en="In-game screenshot with sample player names.">In-game screenshot with sample player names.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="home-section-inner home-roadmap" aria-labelledby="roadmap-heading">
+    <h2 id="roadmap-heading" data-tr="Masterland’a neler geliyor?" data-en="What’s coming to Masterland?">What’s coming to Masterland?</h2>
+    <ol class="roadmap-cities">
+      <li><article><img src="/assets/site/sehir-kapaklari/future-manespring.jpg" alt="" loading="lazy"><h3 data-tr="Yelepınar" data-en="Manespring">Manespring</h3><p data-tr="Orman pınarının çevresinde seyisler ve nalbantlar at yetiştiriyor. Şehrin ustalıkları arasında binek eğitimi ve saraçlık var." data-en="Follow the spring into the woods, where grooms and farriers raise horses and train new mounts.">Follow the spring into the woods, where grooms and farriers raise horses and train new mounts.</p></article></li>
+      <li><article><img src="/assets/site/sehir-kapaklari/city7.jpg" alt="" loading="lazy"><h3 data-tr="Yıldızkapı" data-en="Stargate">Stargate</h3><p data-tr="Çöl adasındaki kubbeli gözlemevinin altında simyacılar iksir hazırlıyor, cam ustaları onlar için şişeler üretiyor." data-en="Below a domed observatory on a desert island, alchemists brew potions and glassworkers make their vessels.">Below a domed observatory on a desert island, alchemists brew potions and glassworkers make their vessels.</p></article></li>
+      <li><article><img src="/assets/site/sehir-kapaklari/city8.jpg" alt="" loading="lazy"><h3 data-tr="Yeraltı" data-en="Undercity">Undercity</h3><p data-tr="Batı dağlarına oyulmuş salonlarda ustalar kristal yontuyor, asa yapıyor ve büyü kitaplarını ciltliyor." data-en="In halls carved into the western mountains, artisans cut crystals, make staffs and bind spellbooks.">In halls carved into the western mountains, artisans cut crystals, make staffs and bind spellbooks.</p></article></li>
+    </ol>
+  </section>
+  <section class="home-section-inner home-faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading" data-tr="Oyuncuların merak ettikleri" data-en="Player questions">Player questions</h2>
+    <details><summary data-tr="İnternetsiz oynayabilir miyim?" data-en="Can I play offline?">Can I play offline?</summary><p data-tr="Evet. Tahtada üretim yapabilir, eşyaları birleştirebilir ve siparişleri internet olmadan tamamlayabilirsin. Bulut kaydını eşitlemek, çevrimiçi sıralamayı yenilemek ve ödüllü reklam izlemek için bağlantı gerekir." data-en="Yes. You can use the board, merge items and fill orders offline. You’ll need a connection to sync a cloud save, refresh the online leaderboard or watch a rewarded ad.">Yes. You can use the board, merge items and fill orders offline. You’ll need a connection to sync a cloud save, refresh the online leaderboard or watch a rewarded ad.</p></details>
+    <details><summary data-tr="Başlamak için hesap açmam gerekiyor mu?" data-en="Do I need an account to start?">Do I need an account to start?</summary><p data-tr="Misafir olarak başlayabilirsin ve ilerlemen bu cihaza kaydedilir. Cihaz değiştirmeyi düşünüyorsan, ilerlemeni buluta eşitlemek için desteklenen bir sağlayıcıyla giriş yapabilirsin." data-en="You can start as a guest and keep your progress on this device. Sign in with a supported provider to sync your progress to the cloud, especially if you plan to change devices.">You can start as a guest and keep your progress on this device. Sign in with a supported provider to sync your progress to the cloud, especially if you plan to change devices.</p></details>
+    <details><summary data-tr="Sıralamadaki adımı nasıl değiştiririm?" data-en="How do I change my leaderboard name?">How do I change my leaderboard name?</summary><p data-tr="Sıralama profilini açıp kullanıcı adını düzenleyebilir ve avatar seçebilirsin. Bu işlem misafir olarak da yapılabilir. Ad alınmışsa başka bir ad dene." data-en="Open your leaderboard profile to edit your username and choose an avatar. You can do this as a guest. If the name is taken, try another one.">Open your leaderboard profile to edit your username and choose an avatar. You can do this as a guest. If the name is taken, try another one.</p></details>
+    <details><summary data-tr="Ustalık unvanları nasıl kazanılır?" data-en="How do I earn mastery titles?">How do I earn mastery titles?</summary><p data-tr="Bir uzmanlığa ait siparişleri tamamladıkça o alandaki ustalığın ilerler. Bir şehrin tüm uzmanlıkları aynı kademeye ulaştığında birleşik şehir unvanını kazanırsın. Şehrin üreticilerini atlasta inceleyebilirsin." data-en="Fill orders tied to a specialty to build its mastery. When all of a city’s specialties reach the same rank, you earn its combined title. Open a city in the atlas to see which producers belong there.">Fill orders tied to a specialty to build its mastery. When all of a city’s specialties reach the same rank, you earn its combined title. Open a city in the atlas to see which producers belong there.</p></details>
+    <details><summary data-tr="Panayır bileti nasıl kazanılır ve kullanılır?" data-en="How do I earn and use market tickets?">How do I earn and use market tickets?</summary><p data-tr="Uygun siparişler ve seçili başarılar bilet kazandırır. Biletleri Yılbaşı Panayırı’nda enerji ve elmas içeren kutuları açmak için kullanırsın. Her kutunun bilet bedelini, ödül aralıklarını ve sürpriz ödül şansını panayır bölümünde görebilirsin." data-en="Eligible orders and selected achievements award tickets. Spend those tickets at the Christmas Market on boxes with energy and gems. Inspect a box to see its ticket cost, reward ranges and chance of a surprise reward.">Eligible orders and selected achievements award tickets. Spend those tickets at the Christmas Market on boxes with energy and gems. Inspect a box to see its ticket cost, reward ranges and chance of a surprise reward.</p></details>
+    <details><summary data-tr="Diğer şehirleri ve ürünlerini nerede görebilirim?" data-en="Where can I see other cities and their items?">Where can I see other cities and their items?</summary><p data-tr="Atlas’ta bir şehir seçip hikâyesini ve zanaatlarını okuyabilirsin. Oynanabilir şehirlerde üretim zincirini açarak ürünleri ve hangi sırayla üretildiklerini görebilirsin." data-en="Open the atlas and select a city to read its story and see its crafts. For playable cities, expand a production chain to see its items and the order in which they’re made.">Open the atlas and select a city to read its story and see its crafts. For playable cities, expand a production chain to see its items and the order in which they’re made.</p></details>
+  </section>
+</main>
+<footer class="home-footer">
+  <div class="home-footer-inner">
+    <a class="atlas-brand" href="/"><img src="/assets/icon.png" width="40" height="40" alt=""><span class="brand-wordmark">Masterland</span></a>
+    <nav aria-label="Footer navigation" data-label-tr="Alt menü" data-label-en="Footer navigation">
+      <a class="wood-button" href="/atlas/">Atlas</a>
+      <a class="wood-button" href="/support/" data-tr="Destek" data-en="Support">Support</a>
+      <a class="wood-button" href="/privacy/" data-tr="Gizlilik" data-en="Privacy">Privacy</a>
+      <a class="wood-button" href="/delete-account/" data-tr="Hesap silme" data-en="Delete account">Delete account</a>
+    </nav>
+    <small>© 2026 Masterland</small>
   </div>
-</aside><main class="home marketing">
-<div data-language="tr" hidden>
- <section class="home-hero marketing-hero">
-  <div class="home-intro">
-   <p class="home-kicker">Masterland · iPhone için birleştirme oyunu</p>
-   <h1>Birleştir.<br>Şehirleri keşfet.</h1>
-   <p class="home-lead">Birleştir, yeni ürünler keşfet ve kendi şehrinin ustası ol. Yeşildere’nin tarlalarından Şekerpınar’ın fırınlarına uzanan bir iPhone oyunu.</p>
-   <div class="home-actions"><a class="home-primary" href="/game/">Nasıl oynanır?</a><a class="home-secondary" href="/atlas/">Haritayı aç</a></div>
-  </div>
-  <img class="castle-splash" src="/assets/game/castle-splash.jpg" width="852" height="1846" alt="" fetchpriority="high">
- </section>
-
- <section class="home-section home-cities marketing-cities">
-  <div class="home-section-heading"><h2>Her şehrin bir ustalığı var</h2><a href="/atlas/">Haritayı aç</a></div>
-  <p>Üreticilerin işi şehirden şehre değişir. Ürün zincirlerini ve kazanabileceğin unvanları haritada incele.</p><ul><li><a href="/atlas/#city6"><img src="/assets/game/frostpine/scene.jpg" alt="" width="220" height="104" loading="lazy"><div><h3>Karbasan</h3><p>Kış üreticileri</p></div></a></li><li><a href="/atlas/#city1"><img src="/assets/game/city1.webp" alt="" width="220" height="104" loading="lazy"><div><h3>Yeşildere</h3><p>Çiftçilik ve fırıncılık</p></div></a></li><li><a href="/atlas/#city2"><img src="/assets/game/city2.webp" alt="" width="220" height="104" loading="lazy"><div><h3>Şekerpınar</h3><p>Pastacılık ve şekerleme</p></div></a></li><li><a href="/atlas/#city3"><img src="/assets/game/city3.webp" alt="" width="220" height="104" loading="lazy"><div><h3>Mavikoy</h3><p>Balıkçılık ve gemi yapımı</p></div></a></li><li><a href="/atlas/#city4"><img src="/assets/game/city4.webp" alt="" width="220" height="104" loading="lazy"><div><h3>Demirocak</h3><p>Madencilik ve demircilik</p></div></a></li><li><a href="/atlas/#city5"><img src="/assets/game/city5.webp" alt="" width="220" height="104" loading="lazy"><div><h3>İpekyolu</h3><p>Terzilik ve ticaret</p></div></a></li></ul>
- </section>
- <section class="home-section frostpine-feature">
-  <div><h2>Karbasan’a kış geldi</h2><p>Kar yağarken kardan adam yap, zencefilli kurabiyeler üret ve Noel Baba’nın Atölyesi’nde baston şekerden kızağa uzanan zinciri keşfet. Siparişleri tamamlayarak şehrini ilerlet.</p><a href="/atlas/#city6">Karbasan üreticilerini keşfet</a></div>
-   <figure><img src="/assets/game/frostpine/board-tr.jpg" width="618" height="1343" alt="Karbasan’ın karlı oyun tahtası ve Noel üreticileri" loading="lazy" decoding="async"></figure>
- </section>
- <section class="home-section marketing-roadmap">
-  <h2>Masterland’a neler geliyor?</h2><div><article><img src="/assets/game/city4.webp" alt="" width="310" height="110" loading="lazy"><div><small>Yakında</small><h3>Elmas ve maden paketleri</h3><p>Oyun içinden isteğe bağlı ücretli paketler.</p></div></article><article><img src="/assets/game/city3.webp" alt="" width="310" height="110" loading="lazy"><div><small>Yakında</small><h3>Etkinlik sıralamaları</h3><p>Özel etkinliklerde diğer oyuncularla sıralamaya gir.</p></div></article><article><img src="/assets/game/city2.webp" alt="" width="310" height="110" loading="lazy"><div><small>Yakında</small><h3>Özel etkinlikler</h3><p>Belirli sürelerde yeni hedefler ve ödüller için oyna.</p></div></article></div>
- </section>
- <section class="home-section marketing-faq">
-  <div class="home-section-heading"><h2>Oyuncuların merak ettikleri</h2><a href="/support/">Oyun desteği</a></div><details><summary>İnternetsiz oynayabilir miyim?</summary><p>Temel tahta, birleştirme ve siparişler çevrimdışı çalışır. Bulut kaydı ve ödüllü reklamlar bağlantı gerektirir.</p></details><details><summary>Hesap açmak zorunlu mu?</summary><p>Misafir olarak başlayabilirsin. Desteklenen bir sağlayıcıyla giriş yaparak kaydını bulutla eşitleyebilirsin.</p></details><details><summary>Ustalık unvanları nasıl kazanılır?</summary><p>Uzmanlık alanına ait siparişleri tamamla. Aynı kademeye tüm uzmanlıklarda ulaştığında birleşik şehir unvanını kazanırsın.</p></details>
- </section>
-</div>
-<div data-language="en">
- <section class="home-hero marketing-hero">
-  <div class="home-intro">
-   <p class="home-kicker">Masterland · A merge game for iPhone</p>
-   <h1>Merge items.<br>Discover new towns.</h1>
-   <p class="home-lead">Merge items, discover new recipes and master a trade. An iPhone merge game from Meadowbrook’s wheat fields to Baker’s Market’s ovens.</p>
-   <div class="home-actions"><a class="home-primary" href="/game/">How to play</a><a class="home-secondary" href="/atlas/">Open the map</a></div>
-  </div>
-  <img class="castle-splash" src="/assets/game/castle-splash.jpg" width="852" height="1846" alt="" fetchpriority="high">
- </section>
-
- <section class="home-section home-cities marketing-cities">
-  <div class="home-section-heading"><h2>A different trade in every city</h2><a href="/atlas/">Open the map</a></div>
-  <p>Each city has its own producers. Explore their item chains and discover the titles you can earn.</p><ul><li><a href="/atlas/#city6"><img src="/assets/game/frostpine/scene.jpg" alt="" width="220" height="104" loading="lazy"><div><h3>Frostpine</h3><p>Winter producers</p></div></a></li><li><a href="/atlas/#city1"><img src="/assets/game/city1.webp" alt="" width="220" height="104" loading="lazy"><div><h3>Meadowbrook</h3><p>Farming and baking</p></div></a></li><li><a href="/atlas/#city2"><img src="/assets/game/city2.webp" alt="" width="220" height="104" loading="lazy"><div><h3>Baker’s Market</h3><p>Pastry and confectionery</p></div></a></li><li><a href="/atlas/#city3"><img src="/assets/game/city3.webp" alt="" width="220" height="104" loading="lazy"><div><h3>Timberbay</h3><p>Fishing and shipbuilding</p></div></a></li><li><a href="/atlas/#city4"><img src="/assets/game/city4.webp" alt="" width="220" height="104" loading="lazy"><div><h3>Ironforge</h3><p>Mining and smithing</p></div></a></li><li><a href="/atlas/#city5"><img src="/assets/game/city5.webp" alt="" width="220" height="104" loading="lazy"><div><h3>Silkford</h3><p>Tailoring and trading</p></div></a></li></ul>
- </section>
- <section class="home-section frostpine-feature">
-  <div><h2>Winter has arrived in Frostpine</h2><p>Build snowmen, bake gingerbread and discover Santa’s Workshop, from candy canes to Santa’s sleigh. Fill orders to advance your town.</p><a href="/atlas/#city6">Explore Frostpine’s producers</a></div>
-   <figure><img src="/assets/game/frostpine/board-en.jpg" width="618" height="1343" alt="Frostpine’s snowy board and festive producers" loading="lazy" decoding="async"></figure>
- </section>
- <section class="home-section marketing-roadmap">
-  <h2>Coming to Masterland</h2><div><article><img src="/assets/game/city4.webp" alt="" width="310" height="110" loading="lazy"><div><small>Coming soon</small><h3>Gem and ore packs</h3><p>Optional paid packs available through the in-game shop.</p></div></article><article><img src="/assets/game/city3.webp" alt="" width="310" height="110" loading="lazy"><div><small>Coming soon</small><h3>Event leaderboards</h3><p>Compete with other players on leaderboards during special events.</p></div></article><article><img src="/assets/game/city2.webp" alt="" width="310" height="110" loading="lazy"><div><small>Coming soon</small><h3>Special events</h3><p>Play limited-time challenges with new goals and rewards.</p></div></article></div>
- </section>
- <section class="home-section marketing-faq">
-  <div class="home-section-heading"><h2>Player questions</h2><a href="/support/">Get support</a></div><details><summary>Can I play offline?</summary><p>Core board play, merging and orders work offline. Cloud saves and rewarded ads require a connection.</p></details><details><summary>Do I need an account?</summary><p>You can start as a guest. Sign in with a supported provider to sync your progress to the cloud.</p></details><details><summary>How do I earn mastery titles?</summary><p>Complete orders for a specialty. Reach the same rank in all specialties to earn the combined city title.</p></details>
- </section>
-</div>
-</main><!-- site:footer -->
-<footer class="site-footer">
-<div class="site-footer-inner">
-<a class="site-brand" href="/"><img src="/assets/icon.png?v=castle-m" width="33" height="33" alt="">Masterland</a>
-<nav class="site-footer-nav" aria-label="Footer navigation"><a href="/" aria-current="page">Home</a>
-<a href="/game/">Game</a>
-<a href="/atlas/">Atlas</a>
-<a href="/support/">Support</a>
-<a href="/privacy/">Privacy</a>
-<a href="/delete-account/">Delete account</a></nav>
-<small>© 2026 Masterland</small>
-</div>
 </footer>
-<!-- /site:footer --></body></html>
+</body>
+</html>

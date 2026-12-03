@@ -2,28 +2,130 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Masterland’in etkileşimli atlasında şehirleri, üretim zincirlerini ve ustalık ödüllerini keşfet." data-content-tr="Masterland’in etkileşimli atlasında şehirleri, üretim zincirlerini ve ustalık ödüllerini keşfet." data-content-en="Explore Masterland’s cities, production chains and mastery rewards on the interactive world map.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-tr="Dünya Atlası · Masterland" data-en="World Atlas · Masterland">Dünya Atlası · Masterland</title>
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png?v=castle-m">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=castle-m">
-<link rel="preload" href="/assets/fonts/ibm-plex-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/ibm-plex-serif-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/jim-nightshade-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/jim-nightshade-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/illustrated.css?v=20261129-fonts">
-<link rel="stylesheet" href="/navigation.css?v=locale-urls">
-<link rel="stylesheet" href="/atlas/game-art.css?v=20261119-player">
-<link rel="stylesheet" href="/atlas/player.css?v=20261129-camera">
-<link rel="stylesheet" href="/download.css?v=20261129-ocean"><link rel="stylesheet" href="/castle.css?v=locale-urls">
-
+<link rel="stylesheet" href="/atlas/game-art.css">
+<link rel="stylesheet" href="/assets/site/atlas-baslik.css">
+<style>
+  :root { color-scheme: dark; font: 15px system-ui, sans-serif; background: #081927; color: #f7eaca; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+  button { color: inherit; font: inherit; border: 1px solid #8b7352; border-radius: 6px; background: #1b3240; min-height: 40px; min-width: 40px; padding: 0 10px; cursor: pointer; }
+  button:disabled { opacity: .45; cursor: default; }
+  .controls, .zoom-controls { display: flex; align-items: center; gap: 6px; }
+  .controls { gap: 6px; }
+  .controls .map-icon-button { width: 40px; padding-inline: 0; border-image-width: 8px 10px; }
+  .map-icon { display: block; width: 17px; height: 17px; position: relative; border: 1.5px solid currentColor; box-shadow: 0 1px 1px #311808; }
+  .map-icon-world { border-radius: 50%; }
+  .map-icon-world::before { content: ""; position: absolute; inset: -1.5px 3px; border: 1px solid currentColor; border-radius: 50%; }
+  .map-icon-world::after { content: ""; position: absolute; inset: calc(50% - .5px) 0 auto; border-top: 1px solid currentColor; }
+  .map-icon-grid { border-radius: 2px; background: linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat, linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat; }
+  .zoom-controls { gap: 0; border: 1px solid #dfbd7966; border-radius: 7px; background: #071934; }
+  .zoom-controls button { min-width: 34px; padding-inline: 5px; font-size: 19px; }
+  .zoom-controls output { min-width: 3.4em; color: #fff1ce; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .city-directory { position: absolute; z-index: 1; top: calc(100% + 7px); right: clamp(10px, 2vw, 28px); width: min(360px, calc(100vw - 20px)); max-height: min(72dvh, calc(100dvh - var(--atlas-header-height, 65px) - 17px), 620px); overflow: auto; overscroll-behavior: contain; color: #112b51; background: #fff9ec; border: 1px solid #dfbd79; border-radius: 12px; box-shadow: 0 12px 30px #08132680; }
+  .directory-heading { position: sticky; z-index: 1; top: 0; padding: 14px; background: #fff9ec; border-bottom: 1px solid #dfbd7966; }
+  .directory-heading label { display: block; margin-bottom: 7px; font: 700 20px Georgia, serif; }
+  .directory-heading input { width: 100%; min-height: 42px; padding: 0 10px; color: #112b51; background: #fffdf6; border: 1px solid #b59359; border-radius: 6px; font: inherit; }
+  .directory-results { padding: 4px 8px 8px; }
+  .directory-results p { margin: 9px 7px; }
+  .directory-results .directory-city { display: flex; align-items: center; justify-content: space-between; gap: 5px 12px; width: 100%; text-align: left; white-space: normal; color: #112b51; background: transparent; border: 1px solid transparent; }
+  .directory-results .directory-city:is(:hover,:focus-visible) { background: #f8eccf; border-color: #dfbd79; }
+  .directory-city small { color: #6b532d; font-size: 12px; text-align: right; }
+  @media (max-width: 630px) {
+    .atlas-header { gap: 8px; }
+    .atlas-header .site-links { display: none; }
+    .atlas-header .controls { order: 2; width: 100%; }
+    .controls { gap: 6px; flex-wrap: wrap; }
+    .controls button { min-height: 44px; min-width: 40px; padding-inline: 8px; font-size: 13px; }
+    .controls .zoom-controls button { padding-inline: 0; font-size: 18px; }
+    .zoom-controls output { min-width: 3em; }
+    .city-directory { right: 10px; left: 10px; width: auto; }
+  }
+  @media (max-width: 400px) {
+    .controls { gap: 4px; }
+    .controls .wood-button { min-width: 36px; padding-inline: 5px; }
+    .zoom-controls output { min-width: 2.75em; }
+  }
+  #viewport { height: 100%; min-height: 240px; position: relative; overflow: hidden; touch-action: none; cursor: grab; }
+  #viewport.dragging { cursor: grabbing; }
+  #world { position: absolute; inset: 0 auto auto 0; transform-origin: 0 0; user-select: none; }
+  #world img, .layer, #grid { position: absolute; pointer-events: none; }
+  .overview, .layer, #grid { inset: 0; width: 100%; height: 100%; }
+  .layer img { opacity: 0; }
+  .layer img.ready { opacity: 1; }
+  #paths, #cities { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #paths path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .land-shadow { stroke: #33271b; stroke-width: 4; opacity: .72; }
+  .land-trail { stroke: #e4b773; stroke-width: 1.8; }
+  .sea-trail { stroke: #a3d5dd; stroke-width: 1.4; stroke-dasharray: 3 5; opacity: .72; }
+  .city { pointer-events: auto; min-height: 44px; padding: 0; border: 0; background: transparent; align-content: start; position: absolute; transform: translate(-50%, -7px); display: grid; justify-items: center; gap: 2px; white-space: nowrap; }
+  .city::before { content: ""; width: 10px; height: 10px; border: 2px solid #2c2117; border-radius: 50%; background: #ffe2a5; box-shadow: 0 0 0 1px #f6d697; }
+  .city span { padding: 2px 6px; border-radius: 4px; color: #fff1cf; background: #192229eb; font: 700 clamp(10px, 1.1vw, 14px) Georgia, serif; }
+  .city.start::before { background: #a6e3f5; }
+  .city.capital::before { background: #ffbe56; }
+  .city.new::before { background: #e0c4a6; }
+  .city:hover span, .city:focus-visible span { background: #493423; color: #fff8e3; }
+  #city-detail { position: fixed; inset: 0; margin: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 0; color: #fff0d1; background: rgb(0 0 0 / .84); overflow: auto; overscroll-behavior: contain; }
+  #city-detail::backdrop { background: transparent; }
+  .detail-hero { position: relative; display: grid; align-items: end; min-height: clamp(360px, 58dvh, 720px); isolation: isolate; border-bottom: 1px solid #b18a5766; }
+  .detail-map { position: absolute; inset: 0; z-index: -2; background: #1b4564 url("/assets/site/zoom-detay/1/0-0.jpg") center / cover no-repeat; }
+  .detail-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #08121c12 20%, #08121c66 52%, #101820 100%); }
+  .detail-heading, .detail-copy { width: min(100%, 1140px); margin-inline: auto; padding-inline: clamp(20px, 6vw, 76px); }
+  .detail-heading { padding-block: 100px 32px; }
+  .detail-heading h2 { margin: 0; font: 700 clamp(48px, 8vw, 106px)/.99 Georgia, serif; }
+  #city-status { width: fit-content; margin: 14px 0 0; padding: 5px 10px; border: 1px solid #e7c18488; border-radius: 5px; background: #101820cc; color: #ffe2a9; font-size: 14px; }
+  #city-role, #city-en { color: #e7c184; }
+  #city-role { margin: 0 0 10px; font-weight: 650; }
+  #city-en { margin: 10px 0 0; font-size: clamp(16px, 2vw, 23px); }
+  .detail-copy { min-height: 52dvh; padding-block: clamp(24px, 5vw, 52px) 64px; }
+  .detail-copy h3 { margin: 0 0 10px; font: 700 clamp(23px, 3.5vw, 34px) Georgia, serif; }
+  .detail-copy p { margin: 0; line-height: 1.65; max-width: 70ch; }
+  #city-description { margin: 0 0 28px; color: #e7d3b1; font-size: clamp(16px, 2.3vw, 21px); }
+  .detail-life { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-block: 32px; padding-block: 24px; border-block: 1px solid #b18a575e; }
+  #close-city { position: fixed; z-index: 2; top: max(16px, env(safe-area-inset-top)); right: max(20px, env(safe-area-inset-right)); min-width: 44px; min-height: 44px; font-size: 24px; }
+  #city-mastery { margin-top: 28px; }
+  #city-mastery details { margin-top: 8px; }
+  #city-mastery summary { cursor: pointer; padding-block: 8px; }
+  #city-mastery li { margin-bottom: 8px; }
+  #city-mastery li span, #city-mastery li small { display: block; }
+  #city-mastery li small { color: #e7c184; }
+  .chain-list details { margin-block: 8px; border: 1px solid #b18a575e; border-radius: 8px; background: #17212a; }
+  .chain-list summary { padding: 12px 16px; cursor: pointer; }
+  .chain-list summary img { width: 40px; height: 40px; margin-inline: 8px; border-radius: 6px; vertical-align: middle; object-fit: cover; }
+  .chain-list summary small { margin-inline-start: 8px; color: #e7c184; }
+  .chain-list ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 154px), 1fr)); gap: 8px; list-style: none; padding: 0 16px 16px; margin: 0; }
+  .chain-list li { display: grid; grid-template-rows: 48px auto; justify-items: center; align-content: start; gap: 7px; min-height: 90px; padding: 10px; text-align: center; border: 1px solid #a58a5b85; border-radius: 8px; background: linear-gradient(145deg, #25313c, #1b2630); box-shadow: inset 0 1px #fff4d214; color: #fff0d1; line-height: 1.35; overflow-wrap: anywhere; }
+  .product-art { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 6px; background: radial-gradient(ellipse at center, #9a89675c, #56687932 60%, transparent 76%); }
+  .product-art .game-sprite { filter: drop-shadow(0 2px 2px #070d16a0); }
+  @media (max-width: 580px) {
+    .detail-hero { min-height: clamp(246px, 48dvh, 420px); }
+    .detail-heading { padding-block: 72px 24px; }
+    .detail-life { grid-template-columns: 1fr; gap: 18px; margin-block: 24px; }
+    .chain-list ul { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-inline: 10px; }
+    .chain-list summary { padding-inline: 10px; }
+    .chain-list summary small { display: inline-block; }
+    .directory-heading input { font-size: 16px; }
+  }
+  @media (max-height: 500px) {
+    #viewport { min-height: 0; }
+    .detail-hero { min-height: 220px; }
+  }
+  #grid { outline: 1px solid #ffe7b2; background-image: linear-gradient(to right, #ffe7b2 1px, transparent 1px), linear-gradient(to bottom, #ffe7b2 1px, transparent 1px); }
+</style>
+<script src="/atlas/catalog.js" defer></script>
+<script src="/atlas/game-art.js" defer></script>
+<script src="/assets/site/atlas-onizleme.js" defer></script>
+<meta name="description" content="Masterland’in etkileşimli atlasında şehirleri, üretim zincirlerini ve ustalık ödüllerini keşfet." data-content-tr="Masterland’in etkileşimli atlasında şehirleri, üretim zincirlerini ve ustalık ödüllerini keşfet." data-content-en="Explore Masterland’s cities, production chains and mastery rewards on the interactive world map.">
 <link rel="canonical" href="https://masterland.app/tr/atlas/">
+<link rel="icon" href="/assets/favicon.png?v=castle-m">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=castle-m">
 <meta name="theme-color" content="#081e42">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Masterland">
-<meta property="og:image" content="https://masterland.app/assets/icon.png">
-<meta name="twitter:card" content="summary">
-<script src="/locale-preference.js?v=1" defer></script>
+<meta property="og:image" content="https://masterland.app/assets/site/ana-sayfa-kapak.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/locale-preference.js?v=2" defer></script>
 <meta property="og:url" content="https://masterland.app/tr/atlas/">
 <meta property="og:title" content="Dünya Atlası · Masterland">
 <meta property="og:description" content="Masterland’in etkileşimli atlasında şehirleri, üretim zincirlerini ve ustalık ödüllerini keşfet.">
@@ -32,59 +134,82 @@
 <link rel="alternate" hreflang="tr" href="https://masterland.app/tr/atlas/">
 <link rel="alternate" hreflang="x-default" href="https://masterland.app/atlas/">
 </head>
-<body class="atlas-site illustrated-site castle-site">
-<!-- site:header -->
-<header class="site-header">
-<div class="site-header-inner">
-<a class="site-brand" href="/tr/"><img src="/assets/icon.png?v=castle-m" width="33" height="33" alt="">Masterland</a>
-<nav class="site-nav" aria-label="Ana menü"><a href="/tr/">Ana sayfa</a>
-<a href="/tr/game/">Oyun</a>
-<a href="/tr/atlas/" aria-current="page">Atlas</a>
-<a href="/tr/support/">Destek</a>
-<a href="/tr/privacy/">Gizlilik</a></nav>
-<div class="site-languages" role="group" aria-label="Dil">
-<a href="/tr/atlas/" hreflang="tr" lang="tr" aria-label="Türkçe" aria-current="page">TR</a>
-<a href="/atlas/" hreflang="en" lang="en" aria-label="English">EN</a>
-</div>
-</div>
+<body data-site-design="masterland">
+<header class="atlas-header">
+  <a class="atlas-brand" id="atlas-home" href="/tr/" aria-label="Masterland ana sayfa" data-label-tr="Masterland ana sayfa" data-label-en="Masterland home">
+    <img src="/assets/icon.png" width="40" height="40" alt="">
+    <div><span class="brand-wordmark">Masterland</span><h1 data-tr="Dünya Atlası" data-en="World Atlas">Dünya Atlası</h1></div>
+  </a>
+  <nav class="site-links" aria-label="Ana menü" data-label-tr="Ana menü" data-label-en="Main navigation">
+    <a class="wood-button" href="/tr/atlas/" aria-current="page">Atlas</a>
+  </nav>
+  <div class="controls" role="group" aria-label="Harita kontrolleri" data-label-tr="Harita kontrolleri" data-label-en="Map controls">
+    <button id="toggle-directory" class="wood-button wood-primary directory-toggle" type="button" aria-controls="city-directory" aria-expanded="false" data-tr="Şehirler" data-en="Cities">Şehirler</button>
+    <div class="zoom-controls" role="group" aria-label="Yakınlaştırma kontrolleri" data-label-tr="Yakınlaştırma kontrolleri" data-label-en="Zoom controls">
+      <button id="out" class="wood-button" type="button" aria-label="Uzaklaştır" data-label-tr="Uzaklaştır" data-label-en="Zoom out">−</button>
+      <output id="scale" aria-label="Yakınlaştırma" data-label-tr="Yakınlaştırma" data-label-en="Zoom level" data-tr="%100" data-en="100%">%100</output>
+      <button id="in" class="wood-button" type="button" aria-label="Yakınlaştır" data-label-tr="Yakınlaştır" data-label-en="Zoom in">+</button>
+    </div>
+    <button id="reset" class="wood-button map-icon-button" type="button" aria-label="Dünyayı göster" data-label-tr="Dünyayı göster" data-label-en="Show world" title="Dünyayı göster" data-title-tr="Dünyayı göster" data-title-en="Show world"><span class="map-icon map-icon-world" aria-hidden="true"></span></button>
+    <button id="show-grid" class="wood-button map-icon-button" type="button" aria-label="Kareleri göster" data-label-tr="Kareleri göster" data-label-en="Show tiles" title="Kareleri göster" data-title-tr="Kareleri göster" data-title-en="Show tiles" aria-pressed="false"><span class="map-icon map-icon-grid" aria-hidden="true"></span></button>
+  </div>
+  <nav class="atlas-language" aria-label="Dil" data-label-tr="Dil" data-label-en="Language">
+      <a class="wood-button" href="/tr/atlas/" lang="tr" hreflang="tr" aria-label="Türkçe" data-site-language="tr" aria-current="page">TR</a>
+      <a class="wood-button" href="/atlas/" lang="en" hreflang="en" aria-label="English" data-site-language="en">EN</a>
+  </nav>
+  <section id="city-directory" class="city-directory" aria-label="Şehir listesi" data-label-tr="Şehir listesi" data-label-en="City directory" hidden>
+    <div class="directory-heading"><label for="city-search" data-tr="Şehir ara" data-en="Search cities">Şehir ara</label><input id="city-search" type="search" placeholder="Şehir adı" data-en-placeholder="City name" autocomplete="off"></div>
+    <div id="directory-results" class="directory-results"></div>
+  </section>
 </header>
-<!-- /site:header -->
-<main class="player-atlas">
- <section class="atlas-overview" aria-label="Masterland">
-  <div class="atlas-map" id="atlas-viewport" tabindex="0" aria-label="Etkileşimli harita" data-label-tr="Etkileşimli harita" data-label-en="Interactive map">
-   <div id="atlas-world">
-    <img src="/assets/game/atlas-ocean/overview.jpg" width="1536" height="1024" alt="" fetchpriority="high" draggable="false">
-    <div id="atlas-detail-tiles" aria-hidden="true"></div>
-    <div id="map-pins" role="group" aria-label="Şehir işaretleri" data-label-tr="Şehir işaretleri" data-label-en="City markers"></div>
-   </div>
+<main id="viewport" tabindex="0" aria-label="Atlas. Sürükle veya ok tuşlarıyla kaydır. Artı ve eksi ile yakınlaştır." data-label-tr="Atlas. Sürükle veya ok tuşlarıyla kaydır. Artı ve eksi ile yakınlaştır." data-label-en="Atlas. Drag or use the arrow keys to pan. Use plus and minus to zoom.">
+  <div id="world">
+    <img class="overview" src="/assets/site/zoom-detay/1/0-0.jpg" alt="Masterland dünya haritası" data-alt-tr="Masterland dünya haritası" data-alt-en="Masterland world map" width="2400" height="2400" draggable="false">
+    <div class="layer" data-level="2" aria-hidden="true"></div>
+    <div class="layer" data-level="3" aria-hidden="true"></div>
+    <div class="layer" data-level="4" aria-hidden="true"></div>
+    <svg id="paths" aria-hidden="true"></svg>
+    <div id="cities" aria-label="Atlas şehirleri" data-label-tr="Atlas şehirleri" data-label-en="Atlas cities"></div>
+    <div id="grid" hidden aria-hidden="true"></div>
   </div>
-  <div class="atlas-map-heading">
-   <h1 data-tr="Dünya Atlası" data-en="World Atlas">Dünya Atlası</h1>
-   <details class="atlas-directory">
-    <summary data-tr="Şehirler" data-en="Cities">Şehirler</summary>
-    <label data-tr="Şehir veya ürün ara" data-en="Find a city or item" for="atlas-search">Şehir veya ürün ara</label>
-    <input id="atlas-search" type="search" autocomplete="off">
-    <div id="city-directory"></div>
-   </details>
-  </div>
-  <div class="atlas-zoom">
-   <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
-   <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
-   <output id="zoom-level">100%</output>
-   <button type="button" id="zoom-reset" data-tr="Haritayı göster" data-en="Show map">Haritayı göster</button>
-   <button type="button" id="atlas-expand" aria-pressed="false">Full screen</button>
-  </div>
-  <div class="atlas-compass" aria-hidden="true">
-   <span data-tr="K" data-en="N">K</span><span>↑</span><span data-tr="G" data-en="S">G</span>
-  </div>
-  <p id="map-notice" role="status" hidden></p>
-  <aside class="atlas-selection" id="atlas-selection"></aside>
- </section>
- <section id="city-detail" aria-labelledby="city-heading"></section>
 </main>
-
-<script src="/atlas/catalog.js?v=20261129-ocean"></script>
-<script src="/atlas/game-art.js?v=20261119-player"></script>
-<script src="/atlas/player.js?v=locale-urls"></script>
+<dialog id="city-detail" aria-labelledby="city-title" aria-describedby="city-description">
+  <article>
+    <button id="close-city" class="wood-button" type="button" aria-label="Şehir detayını kapat" data-label-tr="Şehir detayını kapat" data-label-en="Close city details" autofocus>×</button>
+    <div class="detail-hero">
+      <div class="detail-map" aria-hidden="true"></div>
+      <div class="detail-heading">
+        <p id="city-role" hidden></p>
+        <h2 id="city-title"></h2>
+        <p id="city-en" lang="en"></p>
+        <p id="city-status" hidden data-tr="Henüz aktif değil" data-en="Not yet active">Henüz aktif değil</p>
+      </div>
+    </div>
+    <div class="detail-copy">
+      <p id="city-description"></p>
+      <section>
+        <h3 data-tr="Şehrin hikâyesi" data-en="The city’s story">Şehrin hikâyesi</h3>
+        <p id="city-story"></p>
+      </section>
+      <div class="detail-life">
+        <section><h3 data-tr="Kimler yaşar?" data-en="Who lives here?">Kimler yaşar?</h3><p id="city-residents"></p></section>
+        <section><h3 data-tr="Şehrin zanaatları" data-en="Local crafts">Şehrin zanaatları</h3><p id="city-crafts"></p></section>
+      </div>
+      <section id="city-production" hidden>
+        <h3 data-tr="Üretim zincirleri" data-en="Production chains">Üretim zincirleri</h3>
+        <p id="city-production-count"></p>
+        <div id="city-chains" class="chain-list"></div>
+      </section>
+      <section id="city-mastery" hidden>
+        <h3 data-tr="Ustalık ve ödüller" data-en="Mastery and rewards">Ustalık ve ödüller</h3>
+        <p data-tr="Bir şehrin tüm uzmanlıklarında aynı kademeye ulaş ve birleşik unvanı kazan." data-en="Reach the same rank in every specialty to earn the combined city title.">Bir şehrin tüm uzmanlıklarında aynı kademeye ulaş ve birleşik unvanı kazan.</p>
+        <details>
+          <summary data-tr="Unvanları ve ödülleri gör" data-en="See titles and rewards">Unvanları ve ödülleri gör</summary>
+          <ol id="city-mastery-ranks"></ol>
+        </details>
+      </section>
+    </div>
+  </article>
+</dialog>
 </body>
 </html>

@@ -1,0 +1,930 @@
+{
+  "coordinateSystem": {
+    "width": 900,
+    "height": 900,
+    "origin": "top-left"
+  },
+  "cities": [
+    {
+      "id": "city6",
+      "tr": "Karbasan",
+      "en": "Frostpine",
+      "description": "Kuzeyde, karlı dağların eteğinde kurulan başlangıç şehri. Çam ormanları, ahşap evler ve karla örtülü bir gözetleme kulesi yerleşimi çevreler.",
+      "role": "Maceranın başladığı şehir",
+      "story": "Karbasan’a vardığın sabah gözcü kulesinin çanı çalar. Meydandaki ilk sipariş hazırdır. Kardan Adam üreticisinden bir kar topu alıp siparişi teslim ettiğinde, kuzeydeki ilk günün başlar.",
+      "residents": "Kış süslemecileri, zencefilli fırıncılar ve oyuncak ustaları karla örtülü meydanın çevresinde çalışır.",
+      "crafts": "Kardan adam yapımı, zencefilli hamur işleri, Noel süsleri ve oyuncakçılık",
+      "x": 447,
+      "y": 43,
+      "start": true,
+      "art": {
+        "sprite": "snow",
+        "width": 39,
+        "rotation": 0
+      },
+      "enCopy": {
+        "description": "A wintry town at the foot of the northern mountains, surrounded by pine woods and watched over by a snow-covered tower.",
+        "story": "The watchtower bell rings the morning you arrive. Your first order is waiting in the square. Collect a snowball from the Snowman Yard and deliver it to begin your adventure.",
+        "residents": "Winter decorators, gingerbread bakers and toymakers work around the snowy square.",
+        "crafts": "Snowman building, gingerbread baking, Christmas ornaments and toy making",
+        "role": "Where the adventure begins"
+      }
+    },
+    {
+      "id": "city1",
+      "tr": "Yeşildere",
+      "en": "Meadowbrook",
+      "description": "Nehir kıyısında bir değirmen, küçük köprüler ve bostanlarla çevrili bir ova yerleşimi.",
+      "story": "Nehir yıllar önce taş fırının yolunu kesince değirmenci eski değirmen taşını köprüye temel yaptı. Hasadın ilk ekmeği hâlâ o köprüyü geçip nehrin öte yanındaki eve götürülür.",
+      "residents": "Değirmenciler, çiftçiler, fırıncılar ve meyve yetiştiricileri nehrin iki yakasına yayılır.",
+      "crafts": "Tahıl öğütme, taş fırıncılığı, sütçülük, meyve yetiştiriciliği",
+      "x": 569,
+      "y": 120,
+      "art": {
+        "sprite": "farm",
+        "width": 27,
+        "rotation": 8
+      },
+      "enCopy": {
+        "description": "A riverside farming village with a watermill, little bridges and kitchen gardens.",
+        "story": "When the river flooded the road to the stone oven, the miller laid an old millstone as the foundation for a bridge. The first loaf of each harvest still crosses that bridge as a gift.",
+        "residents": "Millers, farmers, bakers and orchard keepers live on both banks.",
+        "crafts": "Milling, stone-oven baking, dairy farming and fruit growing"
+      }
+    },
+    {
+      "id": "city2",
+      "tr": "Şekerpınar",
+      "en": "Baker’s Market",
+      "description": "Mahalle fırınları ve açık hava tezgâhları, şehri ortak pazar meydanında buluşturur.",
+      "story": "Kasabanın çanı sabahları ilk tart fırına girdiğinde çalar. Bir keresinde çan bozulunca çikolatacılar boş tencerelere vurarak pazarı açtı. Gelenek o günden beri sürüyor.",
+      "residents": "Kurabiyeciler, pastacılar, çikolatacılar ve şekerlemeciler meydanın çevresindeki dükkânlarda çalışır.",
+      "crafts": "Kurabiye ve tart yapımı, pastacılık, çikolata ve şekerleme",
+      "x": 459,
+      "y": 160,
+      "art": {
+        "sprite": "castle",
+        "width": 28,
+        "rotation": -11
+      },
+      "enCopy": {
+        "description": "Neighborhood bakeries and outdoor stalls surround the market square.",
+        "story": "The market bell rings when the first tart goes into the oven. Once, when it broke, the chocolatiers opened the market by banging empty pans. The tradition stuck.",
+        "residents": "Cookie bakers, pastry makers, chocolatiers and confectioners work around the square.",
+        "crafts": "Cookies, tarts, pastries, chocolate and confectionery"
+      }
+    },
+    {
+      "id": "city3",
+      "tr": "Mavikoy",
+      "en": "Timberbay",
+      "description": "Tomrukların denize indirildiği iskeleler ve ahşap atölyeleriyle çalışan bir liman.",
+      "story": "Büyük fırtınada limana dönen son tekneyi bir yelken ustasının çatıya astığı mavi bez karşılamış. Yeni bir tekne suya indiğinde bugün de aynı renk bez direğine bağlanır.",
+      "residents": "Balıkçılar, tekne ustaları, yelkenciler ve oduncular iskeleyle çamlık arasında yaşar.",
+      "crafts": "Balıkçılık, ahşap işçiliği, tekne yapımı, ağ ve yelken dikimi",
+      "x": 448,
+      "y": 248,
+      "art": {
+        "sprite": "port",
+        "width": 31,
+        "rotation": 88
+      },
+      "enCopy": {
+        "description": "A working timber harbor with log wharves and boatbuilding sheds.",
+        "story": "During a great storm, a sailmaker hung blue cloth from the roof to guide the last boat home. New boats still fly the same shade of blue at their launch.",
+        "residents": "Fishers, shipwrights, sailmakers and woodcutters live between the harbor and the pines.",
+        "crafts": "Fishing, woodworking, boatbuilding, net making and sailmaking"
+      }
+    },
+    {
+      "id": "city4",
+      "tr": "Demirocak",
+      "en": "Ironforge",
+      "description": "Dağ yamacında yükselen taş bacalar, demir atölyeleri ve döküm ocaklarıyla tanınır.",
+      "story": "İlk demir ocağı söndüğünde ustalar ertesi sabah ateşi yeniden yaktı. O günden beri bir çırak, kendi yaptığı maşayla ocağa ilk kömürü atınca tezgâha kabul edilir.",
+      "residents": "Cevherciler, körükçüler, demirciler ve zırh ustaları dağın eteğindeki mahallelerde çalışır.",
+      "crafts": "Cevher çıkarma, demir dövme, zırh ve el aleti yapımı",
+      "x": 304,
+      "y": 176,
+      "art": {
+        "sprite": "mountain",
+        "width": 31,
+        "rotation": 5
+      },
+      "enCopy": {
+        "description": "Stone chimneys, forges and foundries rise against the mountainside.",
+        "story": "After the first furnace went out, its smiths relit it at dawn. To this day an apprentice earns a place at the forge by feeding the fire with tongs they made themselves.",
+        "residents": "Miners, furnace tenders, blacksmiths and armorers work at the mountain's foot.",
+        "crafts": "Ore mining, iron forging, armor and tool making"
+      }
+    },
+    {
+      "id": "city5",
+      "tr": "İpekyolu",
+      "en": "Silkford",
+      "description": "Kumaş tezgâhlarıyla dolu çarşı sokağı, avlulu bir kervansaraya açılır.",
+      "story": "Uzun bir kışta kervan geçidi kapanınca dokumacılar evlerin arasına renkli bezler gerdi. Kar eridiğinde bezleri satın alan tüccarlar renklerin adlarını da yanlarında götürdü.",
+      "residents": "Dokumacılar, boyacılar, terziler ve kervan tüccarları çarşı avlularında buluşur.",
+      "crafts": "Dokuma, kumaş boyama, dikiş ve aksesuar yapımı",
+      "x": 271,
+      "y": 307,
+      "art": {
+        "sprite": "castle",
+        "width": 28,
+        "rotation": 9
+      },
+      "enCopy": {
+        "description": "An avenue of cloth stalls leads into a caravan inn with a broad courtyard.",
+        "story": "When snow closed the pass one winter, weavers hung dyed cloth between the houses. The merchants who bought it in spring carried the names of its colors with them.",
+        "residents": "Weavers, dyers, tailors and caravan merchants meet in the market courtyards.",
+        "crafts": "Weaving, cloth dyeing, tailoring and accessories"
+      }
+    },
+    {
+      "id": "future-manespring",
+      "tr": "Yelepınar",
+      "en": "Manespring",
+      "description": "At yetiştiricilerinin ahırları ve çevrili otlakları, bir pınarın etrafına yayılır.",
+      "story": "Pınara yolu düşen ilk yabani tay, muhafızın tokasını çalıp ahıra götürmüş. Seyisler, eyerini kendi başına kabul eden genç atlara bugün hâlâ pirinç toka takar.",
+      "residents": "Seyisler, nalbantlar, at yetiştiricileri ve orman rehberleri pınarın çevresinde yaşar.",
+      "crafts": "Binek terbiyesi, saraçlık, nalbantlık",
+      "x": 138,
+      "y": 196,
+      "art": {
+        "sprite": "farm",
+        "width": 27,
+        "rotation": -14
+      },
+      "enCopy": {
+        "description": "Stables and fenced pastures curve around a woodland spring.",
+        "story": "The first wild foal to find the spring stole a guard's buckle and carried it to the stable. Grooms still hang a brass buckle on a young horse that accepts its saddle by choice.",
+        "residents": "Grooms, farriers, horse breeders and forest guides live around the spring.",
+        "crafts": "Horse training, saddlery and farriery"
+      }
+    },
+    {
+      "id": "city7",
+      "tr": "Yıldızkapı",
+      "en": "Stargate",
+      "description": "Kumtaşı teraslarının üzerindeki kubbeli gözlemevi, çöl adasının siluetine hâkim.",
+      "story": "Gözlemevinin en eski defterinde tek bir gece eksik. Simyacılar o gecenin göğünü bulmak için her yıl aynı saatte kubbeyi açıp kumun üzerinde yıldızların izini sürer.",
+      "residents": "Gözlemciler, simyacılar ve cam ustaları taş teraslardaki dükkânları paylaşır.",
+      "crafts": "İksir hazırlama, cam şişe yapımı ve gözlem aletleri",
+      "x": 607,
+      "y": 279,
+      "art": {
+        "sprite": "manor",
+        "width": 28,
+        "rotation": -16
+      },
+      "enCopy": {
+        "description": "A domed observatory stands above the sandstone terraces of a desert island town.",
+        "story": "One night is missing from the observatory's oldest logbook. Each year, alchemists open the dome at the same hour and trace the stars in sand, hoping to reconstruct that sky.",
+        "residents": "Astronomers, alchemists and glassworkers share the workshops along the terraces.",
+        "crafts": "Potion brewing, glassblowing and instrument making"
+      }
+    },
+    {
+      "id": "city8",
+      "tr": "Yeraltı",
+      "en": "Undercity",
+      "description": "Batıya, denize uzanan sıradağın ortasında kayaya oyulmuş bir giriş. Yamaçtaki madenci evleri maden yollarına bakar.",
+      "story": "Batı sırtında bir maden çırağı, duvara kulağını dayayıp içeriden gelen sesi duymuş. Bugün girişteki kütüphanenin en alt rafında, ilk tünelleri açarken tuttuğu defter durur.",
+      "residents": "Madenciler, kristal yontucuları, ciltçiler ve asa ustaları kayaya oyulmuş salonlarda yaşar.",
+      "crafts": "Kristal işleme, büyü kitabı ciltleme, asa yapımı",
+      "x": 76,
+      "y": 321,
+      "art": {
+        "sprite": "mountain",
+        "width": 34,
+        "rotation": -14
+      },
+      "enCopy": {
+        "description": "A gate carved into the middle of the western mountain ridge opens onto old mining galleries.",
+        "story": "A young miner once put an ear to the rock and heard something on the other side. The journal they kept while opening the first tunnels still sits on the lowest shelf of the gatehouse library.",
+        "residents": "Miners, crystal cutters, bookbinders and staff makers work in halls carved out of the rock.",
+        "crafts": "Crystal cutting, spellbook binding and staff making"
+      }
+    },
+    {
+      "id": "city9",
+      "tr": "Saklıkoy",
+      "en": "Treasurebay",
+      "description": "Kayalıkların koruduğu küçük koyda ahşap iskeleler ve bir gözetleme kulesi var.",
+      "story": "Koyu ilk fark eden tayfa, bulanı ödüllendirmek için hazine sandığının anahtarını kıyıya gömmüş. Sandığın yeri biliniyor. Anahtarın yerini her kaptan başka tarif ediyor.",
+      "residents": "Eski korsanlar, dalgıçlar, sandık ustaları ve haritacılar küçük iskelelerin çevresinde yaşar.",
+      "crafts": "Sandık yapımı, kilit işçiliği, deniz haritacılığı",
+      "x": 439,
+      "y": 445,
+      "art": {
+        "sprite": "port",
+        "width": 28,
+        "rotation": -35
+      },
+      "enCopy": {
+        "description": "Timber wharves and a lookout shelter in a small, rocky cove.",
+        "story": "The crew who discovered the cove buried the key to their treasure chest by the shore. Everyone knows where the chest is. Every captain gives different directions to the key.",
+        "residents": "Retired pirates, divers, chest makers and chartmakers live around the little docks.",
+        "crafts": "Chest making, locksmithing and nautical cartography"
+      }
+    },
+    {
+      "id": "city10",
+      "tr": "Tılsımada",
+      "en": "Charmisle",
+      "description": "Kıvrımlı çatılar ve hilalli bir kule, adanın orman açıklığına bakan yerleşimini belirler.",
+      "story": "Adanın patikaları gece fırtınayla kapanınca bir taşçı kayalara dönüş işaretleri kazımış. Sabah herkes kendi evini bulmuş, taşçının işaretleri ise tılsım olarak taşınmaya başlanmış.",
+      "residents": "Rün kazıyıcıları, taş ustaları ve tılsımcılar kule etrafındaki açıklıklarda yaşar.",
+      "crafts": "Rün kazıma, tılsım yapımı, taş kakma",
+      "x": 608,
+      "y": 415,
+      "art": {
+        "sprite": "manor",
+        "width": 29,
+        "rotation": 15
+      },
+      "enCopy": {
+        "description": "Winding roofs and a crescent-topped tower look out over a forest clearing.",
+        "story": "After a storm blocked the paths, a mason carved signs into the rocks so everyone could find their way home. The islanders began carrying those signs as charms.",
+        "residents": "Rune carvers, masons and charm makers live in the clearings around the tower.",
+        "crafts": "Rune carving, charm making and stone inlay"
+      }
+    },
+    {
+      "id": "city11",
+      "tr": "Gümüşhisar",
+      "en": "Silverhold",
+      "description": "İnce kuleli taş kale ve arduvaz çatılı mahalleler yamaç boyunca teraslanır.",
+      "story": "Eski kuzey kapısı kuşatmada eğildiğinde şövalyeler kendi kalkanlarını kapıya çivilemiş. Bugün onarılan kapıda her loncanın armasından bir örnek asılı.",
+      "residents": "Zırhçılar, kalkan ustaları, haberciler ve arma ressamları sur içindeki sokakları paylaşır.",
+      "crafts": "Zırh ve kalkan yapımı, arma boyama",
+      "x": 185,
+      "y": 416,
+      "art": {
+        "sprite": "castle",
+        "width": 32,
+        "rotation": -12
+      },
+      "enCopy": {
+        "description": "A pale stone castle and slate-roofed neighborhoods rise in terraces behind the walls.",
+        "story": "When the north gate buckled during a siege, the knights nailed their own shields to it. The repaired gate now displays a shield from every guild.",
+        "residents": "Armorers, shield makers, messengers and heraldic painters share the streets within the walls.",
+        "crafts": "Armor, shields and heraldic painting"
+      }
+    },
+    {
+      "id": "city12",
+      "tr": "Çelikova",
+      "en": "Steelvale",
+      "description": "Vadiye yayılan çelik atölyeleri ve fırınlar, dere kenarındaki mahallelerle komşu.",
+      "story": "Vadi ustaları ilk kılıçlarını dere suyunda sertleştirmiş. Yeni bir çırak bugün de kendi dövdüğü parçayı suya indirmeden önce ustasının vuruşunu dinler.",
+      "residents": "Çelik dökümcüleri, silah ustaları ve savaşçı çırağı yetiştiren ocaklar vadide bulunur.",
+      "crafts": "Çelik dökümü, su verme, savaşçı donanımı yapımı",
+      "x": 640,
+      "y": 584,
+      "art": {
+        "sprite": "mountain",
+        "width": 33,
+        "rotation": 12
+      },
+      "enCopy": {
+        "description": "Steel workshops and furnaces line a river valley beside rows of workers' homes.",
+        "story": "The first blades were tempered in the stream. An apprentice still listens for their master's hammer blow before lowering a newly forged piece into the water.",
+        "residents": "Steelworkers, weapon smiths and warrior apprentices work along the river.",
+        "crafts": "Steel casting, tempering and warrior equipment"
+      }
+    },
+    {
+      "id": "city13",
+      "tr": "Altınhisar",
+      "en": "Goldspire",
+      "description": "İç koya uzanan yarımadada kurulan başkent. Altın kubbeli saray, teraslı mahallelerin ve limanın üzerinde.",
+      "role": "Başkent",
+      "story": "Saray mutfağının kapısı, yılın ilk ziyafetinde yarımadadaki bütün tezgâhlara açılır. En küçük mahalle fırınının yemeği bile o gece saray sofrasına çıkabilir.",
+      "residents": "Saray aşçıları, pastacılar, sofra ustaları ve liman tüccarları başkentin teraslarına yayılır.",
+      "crafts": "Ziyafet mutfağı, saray siparişleri, sofra süslemesi",
+      "x": 263,
+      "y": 354,
+      "capital": true,
+      "art": {
+        "sprite": "castle",
+        "width": 39,
+        "rotation": 0
+      },
+      "enCopy": {
+        "description": "A gold-domed palace crowns the terraces of a promontory above the inner harbor.",
+        "story": "For the first feast of the year, palace cooks invite every market stall on the peninsula to send a dish. Even the smallest neighborhood bakery can land a place at the royal table.",
+        "residents": "Court cooks, pastry makers, tableware artisans and harbor merchants live across the terraces.",
+        "crafts": "Banquet cooking, royal commissions and table decoration",
+        "role": "The capital"
+      }
+    },
+    {
+      "id": "city14",
+      "tr": "Sedefyaka",
+      "en": "Pearlshore",
+      "description": "İnci kıyısında turkuaz çatılı evler, kabuk pazarı ve küçük balıkçı iskeleleri sıralanır.",
+      "story": "Bir inci dalgıcı, bulduğu ilk inciyi satmayıp yelken ustasının kızına hediye etmiş. Sahil tezgâhları bugün düğünler yaklaşınca ipek ve sedefle doluyor.",
+      "residents": "İnci dalgıçları, kuyumcular, ipekçiler ve sedef ustaları kıyı çarşısında çalışır.",
+      "crafts": "İnci ayıklama, sedef kakma, mücevher ve ipek işçiliği",
+      "x": 796,
+      "y": 305,
+      "art": {
+        "sprite": "port",
+        "width": 28,
+        "rotation": -6
+      },
+      "enCopy": {
+        "description": "Turquoise roofs, pearl stalls and fishing piers line an ivory-colored waterfront.",
+        "story": "The town's first pearl diver gave their first pearl to a sailmaker's daughter. When wedding season approaches, the waterfront stalls still fill with silk and mother-of-pearl.",
+        "residents": "Pearl divers, jewelers, silk merchants and shell artisans work along the water.",
+        "crafts": "Pearl sorting, shell inlay, jewelry and silkwork"
+      }
+    },
+    {
+      "id": "city15",
+      "tr": "Karayonca",
+      "en": "Darkclover",
+      "description": "Koyu yonca tarlaları, taş ambarlar ve yel değirmeni ormanla kurak yamaç arasındadır.",
+      "story": "Kara yoncanın yetiştiği çayırlara sürüsünü ilk çıkaran çoban, akşama doğru ekmeğine koyacak peynir bulamamış. O günden beri her sürü sahibi yola çıkmadan bir parça peyniri ortak rafa bırakır.",
+      "residents": "Çobanlar, yün eğiricileri, sütçüler ve peynir ustaları güney otlaklarına dağılır.",
+      "crafts": "Hayvancılık, sütçülük, peynir yapımı ve yün eğirme",
+      "x": 240,
+      "y": 527,
+      "art": {
+        "sprite": "farm",
+        "width": 30,
+        "rotation": 19
+      },
+      "enCopy": {
+        "description": "Clover fields, stone barns and a windmill sit between the woods and the dry slopes.",
+        "story": "The first shepherd on the clover meadows forgot to bring cheese for their bread. Now every herder leaves a piece on the shared shelf before setting out.",
+        "residents": "Shepherds, wool spinners, dairymen and cheesemakers live across the southern pastures.",
+        "crafts": "Herding, dairy farming, cheesemaking and wool spinning"
+      }
+    },
+    {
+      "id": "city16",
+      "tr": "Sazlıdere",
+      "en": "Reedmire",
+      "description": "Saz çatılı evler suyun üzerinde yükselir. Mahalleleri ahşap yürüyüş yolları birleştirir.",
+      "story": "Taşkınlar her bahar aynı sokağı suya alınca köylüler evlerini kazıkların üstüne kaldırdı. İlk tahta yürüyüş yolunu, gece mantar toplayanların fenerleri aydınlattı.",
+      "residents": "Mantar toplayıcıları, otacılar, kök arayıcıları ve saz örücüleri delta kanallarında yaşar.",
+      "crafts": "Mantar yetiştiriciliği, nadir bitki toplama, kök kurutma ve saz örme",
+      "x": 300,
+      "y": 476,
+      "art": {
+        "sprite": "farm",
+        "width": 30,
+        "rotation": -15
+      },
+      "enCopy": {
+        "description": "Raised reed-roofed houses are linked by boardwalks through the delta.",
+        "story": "When spring floods began swallowing the same street every year, villagers raised their houses on stilts. Mushroom gatherers lit the first boardwalk with their lanterns.",
+        "residents": "Mushroom gatherers, herbalists, root foragers and reed weavers live among the channels.",
+        "crafts": "Mushroom cultivation, herb gathering, root drying and reed weaving"
+      }
+    },
+    {
+      "id": "revelbourne",
+      "tr": "Meşk Diyârı",
+      "en": "Revelbourne",
+      "description": "Savaşçıların dinlenip eğlendiği, müzisyenlerin ve mehter takımının sahne aldığı bir festival şehri. Meydanı hanlar ve çalgı atölyeleri çevreler.",
+      "story": "Geçitten dönen bir savaşçı, yorulan atının eyer tokasını çıkarıp han masasındaki davula vurmuş. Yan masadaki müzisyen ona eşlik edince, Meşk Diyârı’nın meydan şölenleri başlamış.",
+      "residents": "Gezgin ozanlar, çalgı ustaları, mehter takımı ve seferden dönen savaşçılar han meydanında buluşur.",
+      "crafts": "Mehter davulu, tokmak ve zil yapımı, telli ve nefesli çalgı işçiliği",
+      "x": 222,
+      "y": 287,
+      "new": true,
+      "art": {
+        "sprite": "castle",
+        "width": 34,
+        "rotation": 5
+      },
+      "enCopy": {
+        "description": "A festival town where returning warriors meet traveling musicians in the inn square.",
+        "story": "A warrior returning through the pass tapped a tavern drum with a saddle buckle. A musician at the next table joined in, and the square has hosted their revels ever since.",
+        "residents": "Traveling bards, instrument makers, a mehter band and returning warriors gather around the inns.",
+        "crafts": "Mehter drums, mallets and cymbals, string and wind instrument making"
+      }
+    },
+    {
+      "id": "lambshire",
+      "tr": "Kuzubeli",
+      "en": "Lambshire",
+      "description": "Ağıllar, kümesler ve ahırların çevrelediği bir çiftlik kasabası. Kuzular ve civcivler meralarda ve avlularda büyür.",
+      "story": "İlkbaharda yavrular otlağa ilk kez çıkar. Kasabanın çocukları kuzuları geri çağırmak için çan çalar, kümesteki civcivlerse ses duyunca yemliğe koşar.",
+      "residents": "Çobanlar, kümes bakıcıları, ahır ustaları ve hayvan yetiştiricileri birlikte çalışır.",
+      "crafts": "Kümes, ağıl, ahır ve diğer hayvan barınaklarında yavru yetiştiriciliği",
+      "x": 118,
+      "y": 471,
+      "new": true,
+      "art": {
+        "sprite": "farm",
+        "width": 32,
+        "rotation": 7
+      },
+      "enCopy": {
+        "description": "Sheepfolds, henhouses and red barns cluster in a patchwork of pastures.",
+        "story": "The young animals go out to pasture for the first time in spring. Children ring bells to call the lambs back, while the chicks take the same sound as their cue to rush to the feed trough.",
+        "residents": "Shepherds, poultry keepers, barn builders and livestock breeders share the farmyards.",
+        "crafts": "Raising young livestock in coops, sheepfolds, barns and other shelters"
+      }
+    },
+    {
+      "id": "blackhill",
+      "tr": "Karabayır",
+      "en": "Blackhill",
+      "description": "Cadılar Bayramı için tasarlanan orman kasabası. Yamuk çatılı evler ve balkabağı fenerleri, tepedeki köşke çıkan yolu aydınlatır.",
+      "story": "Cadılar Bayramı gecesi, yokuştaki son balkabağı fenerini kimin yaktığını kimse görmez. Sabah çocuklar, köşkün kapısına bıraktıkları şekerlerin yanında yeni maskeler bulur.",
+      "residents": "Fener oymacıları, şeker ustaları, maskeciler ve kuklacılar sonbahar panayırı için tepede toplanır.",
+      "crafts": "Balkabağı oyma, maske ve kukla yapımı, bayram şekerlemeleri",
+      "x": 284,
+      "y": 679,
+      "new": true,
+      "art": {
+        "sprite": "manor",
+        "width": 34,
+        "rotation": -6
+      },
+      "enCopy": {
+        "description": "A wooded Halloween hamlet with crooked roofs and pumpkin lanterns leading to the hilltop manor.",
+        "story": "No one sees who lights the last pumpkin on Halloween night. In the morning the children find masks beside the sweets they left at the manor door.",
+        "residents": "Lantern carvers, sweetmakers, mask makers and puppeteers gather for the autumn fair.",
+        "crafts": "Pumpkin carving, mask and puppet making, and festive confectionery"
+      }
+    }
+  ],
+  "paths": [
+    {
+      "type": "land",
+      "points": [
+        [
+          304,
+          176
+        ],
+        [
+          293,
+          191
+        ],
+        [
+          277,
+          200
+        ],
+        [
+          256,
+          208
+        ],
+        [
+          229,
+          205
+        ],
+        [
+          207,
+          212
+        ],
+        [
+          185,
+          207
+        ],
+        [
+          162,
+          199
+        ],
+        [
+          138,
+          196
+        ]
+      ]
+    },
+    {
+      "type": "land",
+      "points": [
+        [
+          138,
+          196
+        ],
+        [
+          128,
+          210
+        ],
+        [
+          121,
+          233
+        ],
+        [
+          115,
+          247
+        ],
+        [
+          120,
+          268
+        ],
+        [
+          113,
+          285
+        ],
+        [
+          104,
+          299
+        ],
+        [
+          91,
+          307
+        ],
+        [
+          76,
+          321
+        ]
+      ]
+    },
+    {
+      "type": "land",
+      "points": [
+        [
+          447,
+          43
+        ],
+        [
+          468,
+          80
+        ],
+        [
+          500,
+          112
+        ],
+        [
+          511,
+          117
+        ],
+        [
+          564,
+          116
+        ],
+        [
+          569,
+          120
+        ]
+      ]
+    },
+    {
+      "type": "land",
+      "points": [
+        [
+          569,
+          120
+        ],
+        [
+          456,
+          120
+        ],
+        [
+          444,
+          128
+        ],
+        [
+          459,
+          160
+        ],
+        [
+          460,
+          184
+        ],
+        [
+          452,
+          192
+        ],
+        [
+          448,
+          248
+        ]
+      ]
+    },
+    {
+      "type": "land",
+      "points": [
+        [
+          459,
+          160
+        ],
+        [
+          448,
+          160
+        ],
+        [
+          436,
+          172
+        ],
+        [
+          308,
+          172
+        ],
+        [
+          304,
+          176
+        ],
+        [
+          304,
+          200
+        ],
+        [
+          296,
+          208
+        ],
+        [
+          292,
+          268
+        ],
+        [
+          271,
+          307
+        ],
+        [
+          272,
+          332
+        ],
+        [
+          264,
+          340
+        ],
+        [
+          263,
+          354
+        ],
+        [
+          260,
+          356
+        ],
+        [
+          228,
+          356
+        ],
+        [
+          196,
+          388
+        ],
+        [
+          185,
+          416
+        ],
+        [
+          200,
+          436
+        ],
+        [
+          240,
+          527
+        ],
+        [
+          252,
+          612
+        ],
+        [
+          264,
+          632
+        ],
+        [
+          264,
+          648
+        ],
+        [
+          276,
+          660
+        ],
+        [
+          284,
+          679
+        ]
+      ]
+    },
+    {
+      "type": "land",
+      "points": [
+        [
+          271,
+          307
+        ],
+        [
+          264,
+          308
+        ],
+        [
+          244,
+          292
+        ],
+        [
+          222,
+          287
+        ],
+        [
+          138,
+          196
+        ]
+      ]
+    },
+    {
+      "type": "land",
+      "points": [
+        [
+          185,
+          416
+        ],
+        [
+          156,
+          388
+        ],
+        [
+          148,
+          369
+        ],
+        [
+          115,
+          341
+        ],
+        [
+          76,
+          321
+        ]
+      ]
+    },
+    {
+      "type": "land",
+      "points": [
+        [
+          185,
+          416
+        ],
+        [
+          132,
+          468
+        ],
+        [
+          118,
+          471
+        ]
+      ]
+    },
+    {
+      "type": "land",
+      "points": [
+        [
+          240,
+          527
+        ],
+        [
+          288,
+          480
+        ],
+        [
+          300,
+          476
+        ]
+      ]
+    },
+    {
+      "type": "sea",
+      "points": [
+        [
+          263,
+          354
+        ],
+        [
+          330,
+          359
+        ],
+        [
+          380,
+          397
+        ],
+        [
+          439,
+          445
+        ],
+        [
+          517,
+          467
+        ],
+        [
+          575,
+          447
+        ],
+        [
+          608,
+          415
+        ]
+      ]
+    },
+    {
+      "type": "sea",
+      "points": [
+        [
+          448,
+          248
+        ],
+        [
+          511,
+          235
+        ],
+        [
+          553,
+          242
+        ],
+        [
+          607,
+          279
+        ],
+        [
+          686,
+          266
+        ],
+        [
+          744,
+          273
+        ],
+        [
+          796,
+          305
+        ]
+      ]
+    },
+    {
+      "type": "sea",
+      "points": [
+        [
+          608,
+          415
+        ],
+        [
+          666,
+          452
+        ],
+        [
+          706,
+          492
+        ],
+        [
+          704,
+          569
+        ]
+      ]
+    },
+    {
+      "type": "land",
+      "points": [
+        [
+          704,
+          569
+        ],
+        [
+          696,
+          584
+        ],
+        [
+          676,
+          600
+        ],
+        [
+          664,
+          600
+        ],
+        [
+          640,
+          584
+        ]
+      ]
+    }
+  ],
+  "reserved": [
+    {
+      "label": "A",
+      "x": 320,
+      "y": 132,
+      "type": "Northern pass"
+    },
+    {
+      "label": "B",
+      "x": 323,
+      "y": 497,
+      "type": "Delta coast"
+    },
+    {
+      "label": "C",
+      "x": 226,
+      "y": 649,
+      "type": "Southern woodland"
+    },
+    {
+      "label": "D",
+      "x": 757,
+      "y": 694,
+      "type": "Eastern island river valley"
+    },
+    {
+      "label": "E",
+      "x": 738,
+      "y": 104,
+      "type": "Future Christmas city",
+      "season": "christmas"
+    }
+  ]
+}

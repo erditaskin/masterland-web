@@ -1,0 +1,63 @@
+:root { --masterland-display: Georgia, "Times New Roman", serif; }
+:where(a, button, summary) { -webkit-tap-highlight-color: transparent; }
+:where(a, button, summary):focus:not(:focus-visible) { outline: none; }
+:where(a, button, summary):focus-visible { outline: 2px solid #d79429; outline-offset: 3px; }
+.atlas-header { --navy: #081e42; --gold: #ffc85a; --paper: #fff9ec; position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px 14px; padding: 10px clamp(10px, 2vw, 28px); color: var(--paper); background: linear-gradient(115deg, #112b51, var(--navy) 55%); border-bottom: 1px solid #bd904e; box-shadow: 0 3px 16px #06172e45; }
+.atlas-brand { display: flex; align-items: center; gap: 8px; white-space: nowrap; color: inherit; text-decoration: none; margin-inline-end: auto; }
+.atlas-brand img { width: 40px; height: 40px; border: 1px solid #dfbd7980; border-radius: 7px; }
+.atlas-brand .brand-wordmark {
+  display: block;
+  color: #ffcd69;
+  font: 700 15px/1 Georgia, serif;
+  font-variant-caps: small-caps;
+  letter-spacing: .018em;
+  text-shadow: 0 1px #713315, 0 2px #3b210d, 1px 2px #3b210d, 0 3px 3px #081124;
+}
+@supports (background-clip: text) {
+  .atlas-brand .brand-wordmark {
+    background: linear-gradient(#fff6c9 8%, #ffd975 42%, #f5ab37 59%, #d37f22 88%);
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 1px #6d3414) drop-shadow(0 1px #441f0a) drop-shadow(0 2px 1px #07101f);
+  }
+}
+.atlas-brand h1 { margin: 1px 0 0; font: 700 clamp(18px, 1.6vw, 23px)/1.05 Georgia, serif; }
+.atlas-brand:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+.wood-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 5px 16px;
+  border: 0 solid transparent;
+  border-radius: 10px;
+  border-image: url("dugme-ahsap-oyma.png") 36 120 39 120 fill / 8px 15px 8px 15px stretch;
+  color: #ffebbb;
+  background: transparent;
+  filter: drop-shadow(0 2px 2px #080b16ab);
+  font: 700 14px/1.12 var(--masterland-display);
+  text-decoration: none;
+  text-shadow: 0 1px 2px #291203, 0 2px 3px #291203;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.wood-button:is([aria-current="page"], [aria-pressed="true"], [aria-expanded="true"], .wood-primary) {
+  color: #fff3c8;
+  filter: brightness(1.2) saturate(1.12) drop-shadow(0 2px 2px #080b169c);
+}
+.wood-button:hover:not(:disabled) {
+  filter: brightness(1.27) saturate(1.08) drop-shadow(0 2px 2px #080b16ab);
+}
+.wood-button:focus-visible { outline: 2px solid #ffc85a; outline-offset: 3px; }
+.wood-button:disabled { opacity: .58; cursor: default; }
+.site-links, .atlas-language { display: flex; align-items: center; gap: 6px; }
+.atlas-language .wood-button { min-width: 34px; padding-inline: 6px; font-size: 12px; border-image-width: 8px 10px; }
+@media (max-width: 630px) {
+  .atlas-header { padding-block: 9px; }
+  .site-links .wood-button { padding-inline: 8px; }
+  .atlas-header .wood-button { min-height: 44px; }
+}
+
+.zoom-controls .wood-button, #close-city.wood-button { border-image-width: 8px 10px; }

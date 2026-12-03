@@ -65,6 +65,7 @@ def footer(current, lang):
 
 
 def render(source, route, lang):
+    redesigned = 'data-site-design="masterland"' in source
     if lang == "tr":
         def local_link(match):
             href = match[1]
@@ -73,8 +74,8 @@ def render(source, route, lang):
         source = re.sub(r'href="(/[^"#]*)(#[^"]*)?"', local_link, source)
     source = re.sub(r'<html lang="(?:tr|en)">', f'<html lang="{lang}">', source)
     source = re.sub(
-        r'<div data-language="(tr|en)"(?: hidden)?>',
-        lambda match: f'<div data-language="{match[1]}"' + ("" if match[1] == lang else " hidden") + ">",
+        r'(<(?:div|article|h1)\b[^>]*? data-language="(tr|en)")(?: hidden)?>',
+        lambda match: match[1] + ("" if match[2] == lang else " hidden") + ">",
         source,
     )
     source = re.sub(
@@ -86,6 +87,27 @@ def render(source, route, lang):
         lambda match: f'aria-label="{match[1 if lang == "tr" else 2]}" data-label-tr="{match[1]}" data-label-en="{match[2]}"',
         source,
     )
+    if redesigned:
+        def local_switch(match):
+            code = match[3]
+            active = ' aria-current="page"' if code == lang else ""
+            return f'{match[1]}{localized(route, code)}{match[2]}{active}>'
+
+        source = re.sub(
+            r'(<a class="wood-button" href=")[^"]*("[^>]* data-site-language="(tr|en)")(?: aria-current="page")?>',
+            local_switch,
+            source,
+        )
+        source = re.sub(
+            r'(title)="[^"]*" data-title-tr="([^"]*)" data-title-en="([^"]*)"',
+            lambda match: f'{match[1]}="{match[2 if lang == "tr" else 3]}" data-title-tr="{match[2]}" data-title-en="{match[3]}"',
+            source,
+        )
+        source = re.sub(
+            r'(alt)="[^"]*" data-alt-tr="([^"]*)" data-alt-en="([^"]*)"',
+            lambda match: f'{match[1]}="{match[2 if lang == "tr" else 3]}" data-alt-tr="{match[2]}" data-alt-en="{match[3]}"',
+            source,
+        )
     description = re.search(r'(<meta name="description" content=")[^"]*" data-content-tr="([^"]*)" data-content-en="([^"]*)">', source)
     title = re.search(r'<title[^>]*>([^<]*)</title>', source)[1]
     summary = description[2 if lang == "tr" else 3]
@@ -108,7 +130,7 @@ def render(source, route, lang):
             "name": "Masterland",
             "url": url,
             "description": summary,
-            "image": f"{ORIGIN}/assets/game/castle-splash.jpg",
+            "image": f"{ORIGIN}/assets/site/ana-sayfa-kapak.jpg" if redesigned else f"{ORIGIN}/assets/game/castle-splash.jpg",
             "genre": ["Birleştirme", "Bulmaca"] if lang == "tr" else ["Merge", "Puzzle"],
             "gamePlatform": "iOS",
             "inLanguage": ["tr", "en"],
@@ -116,6 +138,9 @@ def render(source, route, lang):
         }
         schema = json.dumps(game, ensure_ascii=False).replace("<", r"\u003c")
         source = source.replace("</head>", f'<script type="application/ld+json" id="game-schema">{schema}</script>\n</head>')
+
+    if redesigned:
+        return source
 
     regions = [("header", header(route, lang))]
     if route != "/atlas/":

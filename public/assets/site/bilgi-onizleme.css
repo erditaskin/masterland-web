@@ -1,0 +1,39 @@
+body.info-page { font-family: var(--masterland-display); height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }
+.info-page main { overflow: auto; overscroll-behavior: contain; }
+.info-cover { display: grid; align-items: end; min-height: clamp(132px, 24vw, 240px); color: #fff4d7; background: linear-gradient(90deg, #08172bf0, #08172b5c 62%, #08172b10), var(--info-image) center 47% / cover no-repeat; border-bottom: 1px solid #bd904e; }
+.info-cover h1 { width: min(100%, 1050px); margin: 0 auto; padding: 26px clamp(18px, 5vw, 64px); font: 700 clamp(33px, 5vw, 57px)/1.04 var(--masterland-display); text-shadow: 0 2px 6px #081323; }
+.info-article { width: min(100%, 1050px); margin-inline: auto; padding: clamp(18px, 4vw, 46px) clamp(18px, 5vw, 64px) 46px; }
+.info-article h2 { margin: 25px 0 6px; font: 700 clamp(20px, 3.3vw, 30px) var(--masterland-display); }
+.info-article p { max-width: 72ch; margin: 0 0 14px; font-size: clamp(16px, 1.35vw, 18px); line-height: 1.65; }
+.info-article .lead { font-size: clamp(18px, 1.7vw, 22px); }
+.info-article .notice { padding: 12px 15px; border-inline-start: 3px solid #bd904e; background: #fff9ec; }
+.info-article a:not(.wood-button) { color: #174878; text-underline-offset: 3px; }
+.info-page .home-footer-inner { padding-block: 8px; }
+.info-page .home-footer .atlas-brand img { width: 32px; height: 32px; }
+@media (max-width: 630px) {
+  .info-page .home-footer-inner { gap: 7px 12px; }
+  .info-page .home-footer-inner nav { gap: 4px; }
+  .info-page .home-footer-inner .wood-button { min-height: 36px; padding-inline: 10px; font-size: 12px; }
+}
+
+@media (max-width: 600px) {
+  .info-page .home-footer-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 10px;
+    padding-block: 7px max(8px, env(safe-area-inset-bottom));
+  }
+  .info-page .home-footer-inner nav {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .info-page .home-footer-inner .wood-button { min-height: 44px; padding-inline: 5px; white-space: normal; text-align: center; }
+  .info-page .home-footer-inner .atlas-brand img { width: 26px; height: 26px; }
+  .info-cover h1 { padding-block: 20px; }
+}
+@media (max-height: 500px) {
+  .info-cover { min-height: 120px; }
+}

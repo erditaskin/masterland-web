@@ -12,7 +12,7 @@
   }
 
   let choseLanguage = false;
-  for (const link of document.querySelectorAll(".site-languages a[hreflang]")) {
+  for (const link of document.querySelectorAll(":is(.site-languages, .atlas-language) a[hreflang]")) {
     link.addEventListener("click", () => {
       choseLanguage = true;
       try {
