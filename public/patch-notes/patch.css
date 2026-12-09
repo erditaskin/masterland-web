@@ -1,0 +1,7 @@
+.patch-towns { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 16px; }
+.patch-towns a { display: grid; align-content: start; height: 100%; border: 1px solid #b5894b; border-radius: 8px; overflow: hidden; color: inherit; text-decoration: none; }
+.patch-towns img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.patch-page .info-cover { background-position: center, 64% 35%; }
+.patch-towns strong { margin: 12px 14px 4px; font: bold 1.35rem Georgia, serif; }
+.patch-towns span { margin: 0 14px 14px; }
+.patch-towns a:hover, .patch-towns a:focus-visible { outline: 2px solid #a26f36; outline-offset: 2px; }

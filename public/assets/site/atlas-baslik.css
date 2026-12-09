@@ -53,6 +53,7 @@
 .wood-button:focus-visible { outline: 2px solid #ffc85a; outline-offset: 3px; }
 .wood-button:disabled { opacity: .58; cursor: default; }
 .site-links, .atlas-language { display: flex; align-items: center; gap: 6px; }
+.site-links { flex-wrap: wrap; min-width: 0; }
 .atlas-language .wood-button { min-width: 34px; padding-inline: 6px; font-size: 12px; border-image-width: 8px 10px; }
 @media (max-width: 630px) {
   .atlas-header { padding-block: 9px; }

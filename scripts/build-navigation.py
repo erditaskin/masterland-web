@@ -10,10 +10,13 @@ ROUTES = [
     ("/", "Ana sayfa", "Home"),
     ("/game/", "Oyun", "Game"),
     ("/atlas/", "Atlas", "Atlas"),
+    ("/patch-notes/", "Yama notları", "Patch notes"),
     ("/support/", "Destek", "Support"),
     ("/privacy/", "Gizlilik", "Privacy"),
 ]
-FOOTER_ROUTES = [*ROUTES, ("/delete-account/", "Hesap silme", "Delete account")]
+FOOTER_ROUTES = [*ROUTES, ("/delete-account/", "Hesap silme", "Delete account"),
+                 ("/terms/", "Kullanım koşulları", "Terms of use")]
+GUIDELINES = ("/terms/#community-guidelines", "Topluluk kuralları", "Community guidelines")
 ORIGIN = "https://masterland.app"
 PUBLIC_ROUTES = {href for href, _, _ in FOOTER_ROUTES}
 
@@ -45,7 +48,7 @@ def header(current, lang):
     return f"""<header class="site-header">
 <div class="site-header-inner">
 <a class="site-brand" href="{localized("/", lang)}"><img src="/assets/icon.png?v=castle-m" width="33" height="33" alt="">Masterland</a>
-<nav class="site-nav" aria-label="{nav_label}">{links(ROUTES, current, lang)}</nav>
+<nav class="site-nav" aria-label="{nav_label}">{links([*ROUTES, GUIDELINES], current, lang)}</nav>
 <div class="site-languages" role="group" aria-label="{language_label}">
 {switcher}
 </div>
@@ -58,7 +61,7 @@ def footer(current, lang):
     return f"""<footer class="site-footer">
 <div class="site-footer-inner">
 <a class="site-brand" href="{localized("/", lang)}"><img src="/assets/icon.png?v=castle-m" width="33" height="33" alt="">Masterland</a>
-<nav class="site-footer-nav" aria-label="{nav_label}">{links(FOOTER_ROUTES, current, lang)}</nav>
+<nav class="site-footer-nav" aria-label="{nav_label}">{links([*FOOTER_ROUTES, GUIDELINES], current, lang)}</nav>
 <small>© 2026 Masterland</small>
 </div>
 </footer>"""
@@ -66,6 +69,24 @@ def footer(current, lang):
 
 def render(source, route, lang):
     redesigned = 'data-site-design="masterland"' in source
+    if redesigned:
+        source = source.replace('href="/assets/site/atlas-baslik.css"', 'href="/assets/site/atlas-baslik.css?v=guidelines"')
+
+        def add_guidelines(match):
+            menu = match[0]
+            if 'href="/terms/#community-guidelines"' in menu:
+                return menu
+            link = ('<a class="wood-button" href="/terms/#community-guidelines" '
+                    'data-tr="Topluluk kuralları" data-en="Community guidelines">Community guidelines</a>')
+            return menu.replace("</nav>", f"  {link}\n  </nav>")
+
+        source = re.sub(r'<nav class="site-links"[^>]*>.*?</nav>', add_guidelines, source, count=1, flags=re.S)
+    if route == "/terms/":
+        source = re.sub(
+            r'<h2 data-guidelines-language="(tr|en)"(?: id="community-guidelines")?>',
+            lambda match: match[0].split(" id=")[0].rstrip(">") + (' id="community-guidelines">' if match[1] == lang else ">"),
+            source,
+        )
     if lang == "tr":
         def local_link(match):
             href = match[1]

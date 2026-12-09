@@ -8,10 +8,14 @@ const trades = {
   city3: ["Balıkçılık ve tekne yapımı", "Fishing and boatbuilding"],
   city4: ["Demircilik ve zırh yapımı", "Smithing and armor making"],
   city5: ["Dokuma ve terzilik", "Weaving and tailoring"],
+  city17: ["Binek yetiştirme ve eğitim", "Mount care and training"],
+  city7: ["Simya ve iksirler", "Alchemy and potions"],
+  city8: ["Büyü kitapları ve asalar", "Spellbooks and wands"],
+  city9: ["Korsan sancakları ve hazine haritaları", "Pirate flags and treasure maps"],
 };
 
 async function showTrades() {
-  const response = await fetch("/assets/site/yerlesim.json");
+  const response = await fetch("/assets/site/yerlesim.json?v=1.0.11");
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const { cities } = await response.json();
   const list = document.getElementById("trade-cities");
@@ -20,7 +24,7 @@ async function showTrades() {
     const link = document.createElement("a");
     link.href = `${atlas}#${city.id}`;
     const image = new Image();
-    image.src = `/assets/site/sehir-kapaklari/${city.id}.jpg`;
+    image.src = `/assets/site/sehir-kapaklari/${city.id}.jpg?v=landscape-2`;
     image.alt = "";
     image.loading = "lazy";
     image.decoding = "async";

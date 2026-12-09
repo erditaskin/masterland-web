@@ -30,3 +30,10 @@ URLs and canonical metadata are served as static HTML.
 
 The random verification file at the public root is the public IndexNow proof
 of domain control. Keep it available while submitting URLs through IndexNow.
+
+The bilingual patch notes live at `/patch-notes/` and `/tr/patch-notes/`.
+The latest entry links to the town guides in the public Atlas. The Atlas uses
+the runtime mobile catalog for the names, product sequence, producer art, and
+specialties of Yelepınar, Yıldızkapı, Yeraltı, and Saklıkoy. With the sibling
+mobile checkout present and FFmpeg installed, run
+`python3 scripts/sync-atlas-towns.py` to refresh those guides.

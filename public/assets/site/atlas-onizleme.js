@@ -296,7 +296,8 @@ function openCity(city) {
   const status = byId("city-status");
   status.hidden = !isInactive(city);
   const fallback = guide?.scene ? guide.scene : "/assets/site/zoom-detay/1/0-0.jpg";
-  detailMap.style.backgroundImage = `url("/assets/site/sehir-kapaklari/${city.id}.jpg"), url("${fallback}")`;
+  detailMap.parentElement.dataset.town = city.id;
+  detailMap.style.backgroundImage = `url("/assets/site/sehir-kapaklari/${city.id}.jpg?v=landscape-2"), url("${fallback}")`;
   const copy = language === "en" ? city.enCopy : city;
   const role = byId("city-role");
   role.hidden = !copy.role;
@@ -308,7 +309,13 @@ function openCity(city) {
   byId("city-description").textContent = copy.description;
   byId("city-story").textContent = copy.story;
   byId("city-residents").textContent = copy.residents;
-  byId("city-crafts").textContent = copy.crafts;
+  const crafts = {
+    city8: text("Büyü kitabı ciltleme, asa yapımı, parşömen yazımı ve nekromansi",
+      "Spellbook binding, wandmaking, scroll writing, and necromancy"),
+    city9: text("Deniz haritacılığı, korsan sancakları, hazine toplama ve kaptan donanımı",
+      "Sea charting, pirate flags, treasure collecting, and captain’s gear"),
+  };
+  byId("city-crafts").textContent = crafts[city.id] ?? copy.crafts;
   showProduction(guide?.producers);
   showMastery(guide);
   detail.showModal();
@@ -341,7 +348,7 @@ function trailPath(points) {
 }
 
 async function loadCityPlacement() {
-  const response = await fetch("/assets/site/yerlesim.json");
+  const response = await fetch("/assets/site/yerlesim.json?v=1.0.11");
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const { coordinateSystem, cities, paths } = await response.json();
   installDirectory(cities);
@@ -399,7 +406,8 @@ async function loadCityPlacement() {
     cityLayer.append(marker);
   }
 
-  const linkedCity = cities.find(({ id }) => location.hash === `#${id}`);
+  const cityHash = location.hash === "#future-manespring" ? "#city17" : location.hash;
+  const linkedCity = cities.find(({ id }) => cityHash === `#${id}`);
   if (linkedCity) openCity(linkedCity);
 }
 
