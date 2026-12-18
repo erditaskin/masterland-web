@@ -2,7 +2,7 @@
 
 Static Turkish and English landing, privacy, support and account deletion pages.
 
-Public directory: `public`. The deployed site serves static files without a framework or runtime environment variables. The current host is the dedicated Masterland VPS at `142.93.88.194`, served through Nginx and Cloudflare. Netlify is the previous host; its configuration is retained only as a rollback reference.
+Public directory: `public`. The deployed site serves static files without a framework or runtime environment variables. The current host is the Erdapi VPS at `104.248.238.193`, served through Nginx and Cloudflare. Netlify is the previous host; its configuration is retained only as a rollback reference.
 
 Preview locally: `python3 -m http.server 8765 --directory public`.
 
@@ -12,7 +12,7 @@ The public site allows crawling. Keep `public/sitemap.xml` aligned with the publ
 
 `/atlas/` hosts the self-contained Turkish and English city, production-chain and mastery design atlas. New content is marked as a proposal in the interface.
 
-`deploy/masterland-web-deploy` activates versioned `/opt/masterland/web/RELEASE/public` releases through an atomic `current` symlink, checks the privacy route, and restores the previous release on failure. `rollback` restores the retained prior version. Deployment notifications use only the server-side Masterland Slack webhook. TLS, firewall and database operations belong to `masterland-api/deploy`; web deployment does not alter them. Preserve all legal/support/app-ads.txt routes.
+`deploy/masterland-web-deploy` activates versioned `/var/www/masterland/releases/RELEASE/public` releases through an atomic `current` symlink, checks the public legal and support routes, and restores the previous release on failure. `rollback` restores the retained prior version. Deployment notifications use only the optional server-side Masterland Slack webhook at `/opt/erdapi/secrets/masterland-web-slack.env`. The production web virtual host and TLS deployment documentation are in [erdapi-site](https://github.com/erditaskin/erdapi-site). Preserve all legal/support/app-ads.txt routes.
 
 English uses the existing routes. Turkish uses the corresponding routes under
 `/tr/`. Edit the bilingual source HTML on the existing routes, then run

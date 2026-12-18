@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-ROOT=/opt/masterland/web
-exec 9>/opt/masterland/deploy.lock
+ROOT=/var/www/masterland
+exec 9>"$ROOT/.deploy.lock"
 flock -n 9 || { echo 'Another Masterland deployment is active'; exit 1; }
 action="${1:-status}"
 release="${2:-}"
@@ -9,7 +9,7 @@ notify() {
   python3 - "$1" "$release" <<'PY'
 import json,sys,urllib.request
 from pathlib import Path
-p=Path('/opt/masterland/env/slack.env')
+p=Path('/opt/erdapi/secrets/masterland-web-slack.env')
 if not p.exists(): raise SystemExit(0)
 url=p.read_text().strip().removeprefix('SLACK_WEBHOOK_URL=').strip()
 if not url.startswith('https://hooks.slack.com/services/'): raise SystemExit(1)
@@ -19,19 +19,39 @@ try:
 except Exception: print('Slack web deployment notification could not be delivered',file=sys.stderr)
 PY
 }
+replace_symlink() {
+  local target="$1" link="$2" temporary="$2.tmp.$$"
+  ln -s "$target" "$temporary"
+  mv -Tf "$temporary" "$link"
+}
+ready() {
+  local attempt route ok
+  for attempt in {1..5}; do
+    ok=1
+    for route in / /privacy/ /support/ /delete-account/ /terms/ /app-ads.txt; do
+      if ! curl -fsS --max-time 5 --resolve masterland.app:443:127.0.0.1 "https://masterland.app$route" >/dev/null; then
+        ok=0
+        break
+      fi
+    done
+    if [[ "$ok" == 1 ]]; then return 0; fi
+    sleep 1
+  done
+  return 1
+}
 activate() {
-  local target="$ROOT/$release" old
+  local target="$ROOT/releases/$release" old
   for file in index.html privacy/index.html delete-account/index.html support/index.html app-ads.txt; do test -s "$target/public/$file"; done
   test -s "$target/nginx-security.conf"
   old="$(readlink -f "$ROOT/current")"
-  ln -sfn "$target" "$ROOT/current"
-  if ! nginx -t || ! systemctl reload nginx || ! curl -fsS --max-time 5 --resolve masterland.app:443:127.0.0.1 https://masterland.app/privacy/ >/dev/null; then
-    ln -sfn "$old" "$ROOT/current"
+  replace_symlink "$target" "$ROOT/current"
+  if ! nginx -t || ! systemctl reload nginx || ! ready; then
+    replace_symlink "$old" "$ROOT/current"
     nginx -t && systemctl reload nginx
     notify 'FAILED; previous web release restored'
     return 1
   fi
-  if [[ "$old" != "$target" ]]; then ln -sfn "$old" "$ROOT/previous"; fi
+  if [[ "$old" != "$target" ]]; then replace_symlink "$old" "$ROOT/previous"; fi
   notify 'SUCCESS'
   echo "Masterland web active: $release"
 }
